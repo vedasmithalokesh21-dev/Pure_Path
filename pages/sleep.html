@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Optimizer - Pure Path</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../logo.jpeg" alt="Pure Path Logo">
+                <h1>Pure Path</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../services.html"><i class="fas fa-heart"></i> Services</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1><i class="fas fa-bed"></i> Sleep Optimizer</h1>
+            <p>Track your sleep and create the perfect bedtime routine</p>
+        </section>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+            <!-- Sleep Tracker -->
+            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
+                <h2><i class="fas fa-moon"></i> Sleep Tracker</h2>
+                <div style="margin: 2rem 0;">
+                    <label>Bedtime:</label>
+                    <input type="time" id="bedtime" value="22:00">
+                </div>
+                <div style="margin: 2rem 0;">
+                    <label>Wake Time:</label>
+                    <input type="time" id="waketime" value="07:00">
+                </div>
+                <div style="margin: 2rem 0;">
+                    <label>Sleep Quality (1-10):</label>
+                    <input type="range" id="quality" min="1" max="10" value="7" oninput="updateQuality(this.value)">
+                    <span id="qualityValue">7</span>
+                </div>
+                <button onclick="logSleep()" class="btn">Log Sleep</button>
+                <div id="sleepStats" style="margin-top: 2rem; padding: 1rem; background: rgba(159, 122, 234, 0.1); border-radius: 8px;">
+                    <h4>Sleep Statistics</h4>
+                    <p>Average Sleep: <span id="avgSleep">0h 0m</span></p>
+                    <p>Sleep Goal: 8 hours</p>
+                </div>
+            </div>
+
+            <!-- Relaxation Tools -->
+            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
+                <h2><i class="fas fa-spa"></i> Relaxation Center</h2>
+                <div style="margin: 2rem 0;">
+                    <h3>Ambient Sounds</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <button onclick="playSound('rain')" class="btn btn-secondary">🌧️ Rain</button>
+                        <button onclick="playSound('ocean')" class="btn btn-secondary">🌊 Ocean</button>
+                        <button onclick="playSound('forest')" class="btn btn-secondary">🌲 Forest</button>
+                        <button onclick="playSound('white')" class="btn btn-secondary">⚪ White Noise</button>
+                    </div>
+                    <button onclick="stopSound()" class="btn" style="width: 100%; margin-top: 1rem;">Stop Sound</button>
+                </div>
+                
+                <div style="margin: 2rem 0;">
+                    <h3>Breathing Exercise</h3>
+                    <div id="breathingCircle" style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(45deg, #9f7aea, #667eea); margin: 1rem auto; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer;" onclick="startBreathing()">
+                        Start
+                    </div>
+                    <p id="breathingText" style="text-align: center;">Click to begin 4-7-8 breathing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sleep Tips -->
+        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
+            <h3><i class="fas fa-lightbulb"></i> Sleep Improvement Tips</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div><h4>🌙 Consistent Schedule</h4><p>Go to bed and wake up at the same time daily</p></div>
+                <div><h4>📱 Digital Detox</h4><p>Avoid screens 1 hour before bedtime</p></div>
+                <div><h4>🌡️ Cool Environment</h4><p>Keep bedroom temperature between 60-67°F</p></div>
+                <div><h4>☕ Limit Caffeine</h4><p>No caffeine 6 hours before bedtime</p></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/sleep.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

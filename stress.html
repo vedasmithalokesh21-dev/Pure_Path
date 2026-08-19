@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breath Game for Stress & Anxiety</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="services.css" />
+  <link rel="stylesheet" href="stress.css" />
+  <style>
+    #breathing-circle {
+      transition: transform 4s ease-in-out;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: #a0d2eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    #breathing-text {
+      font-size: 1.5em;
+      color: #333;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1500px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1976d2;
+    }
+
+    .instructions,
+    .feature-content {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.1em;
+      color: #444;
+    }
+
+    button {
+      background-color: #1976d2;
+      color: white;
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 15px auto;
+      display: block;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #f4f4f4;
+      color: #555;
+    }
+
+    /* Center the breathing game section */
+    #breath-game {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Main Header -->
+  <header>
+    <div class="logo">
+      <img src="logo.jpeg" alt="User Logo" class="user-logo" />
+      <h1 class="header-title">Pure Path-Your Health Tracker</h1>
+    </div>
+
+    <nav>
+      <div class="menu-icon" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+      <ul>
+        <li><a href="homepage.php">Home</a></li>
+        <li class="dropdown">
+          <a href="services.html">Services</a>
+          <ul class="dropdown-content">
+            <li><a href="routine.html">Routine</a></li>
+            <li><a href="sleep.html">Sleep</a></li>
+            <li><a href="meal.html">Meal Plan</a></li>
+            <li><a href="stress.html">Stress & Anxiety Relief</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Breathing Exercise -->
+  <section id="breath-game">
+    <h2>Breathe with Calm</h2>
+    <div class="circle" id="breathing-circle">
+      <p id="breathing-text">Inhale</p>
+    </div>
+    <div class="instructions">
+      Follow the guide: inhale, hold, and exhale slowly to calm your mind.
+    </div>
+    <button id="start-btn">Start Breathing Exercise</button>
+  </section>
+
+  <!-- Mindfulness Meditation Guru -->
+  <section id="meditation-guru">
+    <h2>🧘 Mindfulness Meditation Guru</h2>
+    <div class="feature-content" id="guru-tip">Click below to receive a meditation tip.</div>
+    <button onclick="showMeditationTip()">Get Meditation Tip</button>
+  </section>
+
+  <!-- Relaxation Songs Generator -->
+  <section id="relaxation-songs">
+    <h2>🎵 Relaxation Songs Generator</h2>
+    <div class="feature-content" id="song-result">Need some calm? Generate a relaxing song.</div>
+    <button onclick="generateSong()">Generate Relaxing Music</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Pure Path-Your Health Tracker. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Breathing Exercise
+    const startBtn = document.getElementById("start-btn");
+    const circle = document.getElementById("breathing-circle");
+    const breathingText = document.getElementById("breathing-text");
+    let interval;
+
+    function startBreathing() {
+      const phases = [
+        { text: "Inhale", duration: 4000, scale: 1.5 },
+        { text: "Hold", duration: 2000, scale: 1.5 },
+        { text: "Exhale", duration: 4000, scale: 1 }
+      ];
+      let index = 0;
+
+      function nextPhase() {
+        const phase = phases[index];
+        breathingText.textContent = phase.text;
+        circle.style.transform = `scale(${phase.scale})`;
+        index = (index + 1) % phases.length;
+        interval = setTimeout(nextPhase, phase.duration);
+      }
+
+      nextPhase();
+      startBtn.disabled = true;
+    }
+
+    startBtn.addEventListener("click", startBreathing);
+
+    // Meditation Guru
+    const meditationTips = [
+      "Focus on your breath. Inhale slowly through the nose, exhale through the mouth.",
+      "Close your eyes and count to ten. Reset your mind. Open your eyes after that.",
+      "Repeat a calming word or mantra silently to yourself.",
+      "Take 3 deep breaths and slowly scan your body from head to toe in your mind."
+    ];
+
+    function showMeditationTip() {
+      const tip = meditationTips[Math.floor(Math.random() * meditationTips.length)];
+      document.getElementById("guru-tip").textContent = tip;
+    }
+
+    // Relaxation Song Generator
+    const songLinks = [
+      `<a href="https://www.youtube.com/watch?v=3NycM9lYdRI" target="_blank">Peaceful Piano 🌙</a>`,
+      `<a href="https://www.youtube.com/watch?v=o8GrqUSdzi0" target="_blank">Relaxing Rain Sounds 🌧️</a>`,
+      `<a href="https://www.youtube.com/watch?v=5yx6BWlEVcY" target="_blank">Lo-fi Chill Beats 🎧</a>`,
+      `<a href="https://www.youtube.com/watch?v=bn9F19Hi1Lk" target="_blank">Ocean Waves 🌊</a>`,
+      `<a href="https://www.youtube.com/watch?v=SEEe_BDOcuY" target="_blank">Deep Sleep Music 😴</a>`
+    ];
+
+    function generateSong() {
+      const song = songLinks[Math.floor(Math.random() * songLinks.length)];
+      document.getElementById("song-result").innerHTML = song;
+    }
+  </script>
+</body>
+
+</html>

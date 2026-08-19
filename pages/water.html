@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Tracker - Pure Path</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../logo.jpeg" alt="Pure Path Logo">
+                <h1>Pure Path</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../services.html"><i class="fas fa-heart"></i> Services</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1><i class="fas fa-tint"></i> Hydration Tracker</h1>
+            <p>Stay healthy by monitoring your daily water intake</p>
+        </section>
+
+        <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem; margin: 2rem auto; max-width: 700px;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="background: linear-gradient(135deg, #3182ce, #2c5aa0); color: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+                    <h2 id="status">You've had 0ml of water today</h2>
+                    <p style="opacity: 0.9; margin-top: 0.5rem;">Daily Goal: 2000ml</p>
+                </div>
+                
+                <div class="progress-container" style="margin: 2rem 0; height: 30px;">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9rem;"></div>
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 1rem; margin: 2rem 0; flex-wrap: wrap;">
+                    <button onclick="addGlass()" class="btn">
+                        <i class="fas fa-plus"></i> Add Glass (250ml)
+                    </button>
+                    <button onclick="addCustom()" class="btn" style="background: #48bb78;">
+                        <i class="fas fa-tint"></i> Custom Amount
+                    </button>
+                    <button onclick="removeGlass()" class="btn btn-secondary">
+                        <i class="fas fa-minus"></i> Remove Glass
+                    </button>
+                    <button onclick="resetTracker()" class="btn" style="background: #e53e3e;">
+                        <i class="fas fa-redo"></i> Reset Day
+                    </button>
+                </div>
+                
+                <div id="glassContainer" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 2rem 0; min-height: 60px; align-items: center;">
+                    <p style="color: #718096; font-style: italic;">Add your first glass to start tracking!</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 2rem;">
+                    <div style="background: rgba(72, 187, 120, 0.1); padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-trophy" style="color: #48bb78; font-size: 1.5rem;"></i>
+                        <h4>Today's Progress</h4>
+                        <p id="percentage">0%</p>
+                    </div>
+                    <div style="background: rgba(102, 126, 234, 0.1); padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-glass-water" style="color: #667eea; font-size: 1.5rem;"></i>
+                        <h4>Glasses Today</h4>
+                        <p id="glassCount">0</p>
+                    </div>
+                    <div style="background: rgba(237, 137, 54, 0.1); padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-fire" style="color: #ed8936; font-size: 1.5rem;"></i>
+                        <h4>Streak</h4>
+                        <p id="streak">0 days</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem auto; max-width: 700px;">
+            <h3><i class="fas fa-lightbulb" style="color: #ed8936;"></i> Hydration Tips</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div style="display: flex; align-items: start; gap: 1rem;">
+                    <i class="fas fa-sun" style="color: #ed8936; margin-top: 0.2rem;"></i>
+                    <div>
+                        <h4>Morning Boost</h4>
+                        <p>Start your day with a glass of water to kickstart your metabolism</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem;">
+                    <i class="fas fa-dumbbell" style="color: #48bb78; margin-top: 0.2rem;"></i>
+                    <div>
+                        <h4>Exercise Hydration</h4>
+                        <p>Drink water before, during, and after physical activity</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem;">
+                    <i class="fas fa-apple-alt" style="color: #e53e3e; margin-top: 0.2rem;"></i>
+                    <div>
+                        <h4>Water-Rich Foods</h4>
+                        <p>Include fruits and vegetables with high water content in your diet</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem;">
+                    <i class="fas fa-bell" style="color: #667eea; margin-top: 0.2rem;"></i>
+                    <div>
+                        <h4>Set Reminders</h4>
+                        <p>Use regular reminders to maintain consistent hydration throughout the day</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/water-tracker.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

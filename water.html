@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Water Tracker</title>
+  <link rel="stylesheet" href="water.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💧 Daily Water Tracker</h1>
+    <div id="status">Loading...</div>
+    
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+
+    <div id="glassContainer" class="glass-container"></div>
+
+    <div class="buttons">
+      <button onclick="addGlass()">+ Add Glass</button>
+      <button onclick="removeGlass()">- Remove Glass</button>
+      <button onclick="resetTracker()">🔁 Reset</button>
+    </div>
+  </div>
+
+  <script src="water.js"></script>
+</body>
+</html>

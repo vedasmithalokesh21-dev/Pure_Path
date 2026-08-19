@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Health Assistant</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #e3f2fd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      height: 300px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .chat-message {
+      margin-bottom: 10px;
+    }
+
+    .user {
+      text-align: right;
+      color: #1565c0;
+    }
+
+    .bot {
+      text-align: left;
+      color: #2e7d32;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-box" id="chatBox">
+    <div class="chat-message bot">👋 Hi! I'm your Health Assistant. Ask me anything about wellness, sleep, food, or stress.</div>
+  </div>
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Ask a health question..." />
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="startVoice()">🎤</button>
+  </div>
+</div>
+
+<script>
+  const chatBox = document.getElementById("chatBox");
+
+  function addMessage(text, sender) {
+    const message = document.createElement("div");
+    message.className = `chat-message ${sender}`;
+    message.innerText = text;
+    chatBox.appendChild(message);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const userText = input.value.trim();
+    if (userText === "") return;
+
+    addMessage(userText, "user");
+    input.value = "";
+
+    // Simulated bot response (replace with real LLM call here)
+    setTimeout(() => {
+      const response = getAIResponse(userText); // replace with actual API call
+      addMessage(response, "bot");
+    }, 1000);
+  }
+
+  function getAIResponse(question) {
+  const q = question.toLowerCase();
+
+  if (q.includes("stress")) {
+    return "Try deep breathing, regular exercise, and mindfulness to reduce stress after work.";
+  } else if (q.includes("sleep")) {
+    return "Aim for 7-9 hours of sleep. Avoid screens before bed and maintain a regular schedule.";
+  } else if (q.includes("diet") && q.includes("yes")) {
+    return "Prioritize balanced meals with whole grains, lean proteins, healthy fats, and plenty of vegetables to support energy and focus.";
+  } else if (q.includes("diet")) {
+    return "Having a proper diet is essential for maintaining good health. Would you like more details on what foods to eat?";
+  } else if (q.includes("exercise")) {
+    return "30 minutes of moderate exercise 5 times a week is a good goal. Walking, cycling, or yoga can all help.";
+  } else if (q.includes("water") || q.includes("hydration")) {
+    return "Staying hydrated is key! Aim for 6–8 glasses (1.5–2L) of water daily.";
+  } else if (q.includes("mental health")) {
+    return "Mental health matters! Regular sleep, a healthy diet, physical activity, and talking to someone can help improve your mental wellness.";
+  } else if (q.includes("headache")) {
+    return "Headaches can be caused by stress, dehydration, or lack of sleep. Drink water, rest, and consider seeing a doctor if persistent.";
+  } else if (q.includes("cold") || q.includes("flu")) {
+    return "Rest, stay warm, and eat nutritious foods. If symptoms worsen or last long, consult a healthcare provider.";
+  } else if (q.includes("anxiety")) {
+    return "To reduce anxiety, try deep breathing, grounding exercises, or journaling your thoughts. Talking to someone can also help.";
+  } else if (q.includes("depression")) {
+    return "You're not alone. Consider speaking to a counselor or trusted friend. Regular routines, exercise, and sunlight also help.";
+  } else if (q.includes("motivation")) {
+    return "Set small goals and celebrate your progress. Motivation often follows action—start with one small step.";
+  } else if (q.includes("energy")) {
+    return "Low energy can come from poor sleep or nutrition. Try sleeping 7–9 hours and eating iron-rich foods like leafy greens.";
+  } else if (q.includes("skin care")) {
+    return "Drink enough water, eat a healthy diet, and cleanse your face daily. Sunscreen is also very important!";
+  } else if (q.includes("back pain")) {
+    return "Back pain relief includes stretching, good posture, and taking breaks from sitting. See a doctor if pain continues.";
+  } else if (q.includes("weight loss")) {
+    return "For weight loss, focus on a calorie deficit with nutritious foods and regular physical activity. Consistency is key.";
+  } else if (q.includes("immune system")) {
+    return "Support your immune system with a balanced diet, adequate sleep, physical activity, and vitamin C-rich foods.";
+  } else if (q.includes("focus") || q.includes("concentration")) {
+    return "Improve focus by taking breaks, minimizing distractions, staying hydrated, and using techniques like the Pomodoro method.";
+  } else if (q.includes("morning routine")) {
+    return "Start with hydration, light stretching or meditation, and a healthy breakfast. Avoid checking your phone first thing.";
+  } else if (q.includes("evening routine")) {
+    return "Wind down with relaxing activities like reading or a warm shower. Dim the lights and avoid screens before bed.";
+  } else if (q.includes("heart health")) {
+    return "Exercise regularly, avoid trans fats, reduce sodium, and include omega-3s (like in fish and flaxseeds) for heart health.";
+  } else if (q.includes("bones") || q.includes("calcium")) {
+    return "For strong bones, get enough calcium and vitamin D from dairy, leafy greens, and sunlight exposure.";
+  } else if (q.includes("eye health")) {
+    return "Take screen breaks every 20 minutes, eat foods rich in vitamin A, and ensure proper lighting while reading.";
+  } else if (q.includes("posture")) {
+    return "Sit up straight with shoulders back, feet flat, and screen at eye level. Take movement breaks regularly.";
+  } else {
+    return "That's a great question! I'm still learning, but I recommend checking with a trusted health source or professional.";
+  }
+
+
+    
+
+  }
+
+  // Voice Recognition
+  function startVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+      alert("Sorry, your browser doesn't support voice input.");
+      return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+      const transcript = event.results[0][0].transcript;
+      document.getElementById("userInput").value = transcript;
+      sendMessage();
+    };
+
+    recognition.onerror = function(event) {
+      alert("Voice recognition error: " + event.error);
+    };
+  }
+</script>
+
+</body>
+</html>

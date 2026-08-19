@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Routine - Pure Path</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../logo.jpeg" alt="Pure Path Logo">
+                <h1>Pure Path</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../services.html"><i class="fas fa-heart"></i> Services</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1><i class="fas fa-calendar-alt"></i> Daily Routine Builder</h1>
+            <p>Create and manage your personalized wellness schedule</p>
+        </section>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+            <!-- Default Routine -->
+            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
+                <h2 style="color: #4a5568; margin-bottom: 1.5rem; text-align: center;">
+                    <i class="fas fa-star" style="color: #ed8936;"></i> Recommended Routine
+                </h2>
+                <div id="default-routine" style="space-y: 1rem;">
+                    <div class="routine-item">
+                        <span class="time">7:00 AM</span>
+                        <span class="task">Wake up and freshen up</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">7:30 AM</span>
+                        <span class="task">Healthy breakfast</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">8:00 AM</span>
+                        <span class="task">Morning exercise or walk</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">12:00 PM</span>
+                        <span class="task">Nutritious lunch</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">1:00 PM</span>
+                        <span class="task">Quiet time or reading</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">2:00 PM</span>
+                        <span class="task">Productive activities</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">5:30 PM</span>
+                        <span class="task">Dinner preparation</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">6:30 PM</span>
+                        <span class="task">Family time or relaxation</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">8:00 PM</span>
+                        <span class="task">Wind down activities</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="time">9:30 PM</span>
+                        <span class="task">Prepare for sleep</span>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="acceptRoutine()" class="btn">
+                        <i class="fas fa-check"></i> Use This Routine
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Routine -->
+            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
+                <h2 style="color: #4a5568; margin-bottom: 1.5rem; text-align: center;">
+                    <i class="fas fa-edit" style="color: #667eea;"></i> My Custom Routine
+                </h2>
+                
+                <form id="custom-routine-form" style="margin-bottom: 2rem;">
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task">Activity</label>
+                        <input type="text" id="task" name="task" placeholder="Enter your activity" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-plus"></i> Add Activity
+                    </button>
+                </form>
+
+                <div id="custom-routine-list" style="min-height: 200px;">
+                    <p style="text-align: center; color: #718096; font-style: italic; margin-top: 2rem;">
+                        No activities added yet. Create your personalized routine!
+                    </p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                    <button onclick="resetRoutine()" class="btn" style="background: #e53e3e;">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                    <button onclick="saveRoutine()" class="btn" style="background: #48bb78;">
+                        <i class="fas fa-save"></i> Save Routine
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Settings -->
+        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
+            <h3><i class="fas fa-bell" style="color: #667eea;"></i> Notification Settings</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="checkbox" id="enableNotifications" onchange="toggleNotifications()">
+                    <label for="enableNotifications">Enable routine reminders</label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="checkbox" id="soundNotifications">
+                    <label for="soundNotifications">Play notification sound</label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <select id="reminderInterval" style="padding: 0.5rem; border-radius: 5px; border: 1px solid #e2e8f0;">
+                        <option value="5">5 minutes before</option>
+                        <option value="10" selected>10 minutes before</option>
+                        <option value="15">15 minutes before</option>
+                        <option value="30">30 minutes before</option>
+                    </select>
+                    <label>Reminder timing</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
+            <h3><i class="fas fa-lightbulb" style="color: #ed8936;"></i> Routine Building Tips</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div>
+                    <h4><i class="fas fa-clock" style="color: #48bb78;"></i> Start Small</h4>
+                    <p>Begin with 3-5 key activities and gradually build your routine</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-repeat" style="color: #667eea;"></i> Be Consistent</h4>
+                    <p>Stick to your routine for at least 21 days to form lasting habits</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-balance-scale" style="color: #9f7aea;"></i> Balance is Key</h4>
+                    <p>Include work, exercise, relaxation, and social time in your schedule</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-chart-line" style="color: #ed8936;"></i> Track Progress</h4>
+                    <p>Monitor your routine adherence and adjust as needed</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        .routine-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .routine-item .time {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 80px;
+        }
+        
+        .routine-item .task {
+            flex: 1;
+            margin-left: 1rem;
+        }
+        
+        .custom-routine-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: rgba(72, 187, 120, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #48bb78;
+        }
+        
+        .custom-routine-item .time {
+            font-weight: bold;
+            color: #48bb78;
+            min-width: 80px;
+        }
+        
+        .custom-routine-item .task {
+            flex: 1;
+            margin-left: 1rem;
+        }
+        
+        .delete-btn {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container > div:first-of-type {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script src="../assets/js/routine.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
