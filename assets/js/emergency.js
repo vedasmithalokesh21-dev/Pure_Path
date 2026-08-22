@@ -115,14 +115,8 @@ function closeEmergencyModal() {
 }
 
 function callHotline(number) {
-    if (confirm(`Call ${number}? This will open your phone app.`)) {
+    if (confirm(`Call ${number}? This will open your phone dialer.`)) {
         window.location.href = `tel:${number}`;
-    }
-}
-
-function textCrisis() {
-    if (confirm('Open messaging app to text crisis line?')) {
-        window.location.href = 'sms:741741?body=HOME';
     }
 }
 
