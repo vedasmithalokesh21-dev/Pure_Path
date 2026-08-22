@@ -107,7 +107,7 @@
 
             <!-- 24/7 Crisis Helplines Card -->
             <div class="card" style="padding: 2rem;">
-                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
                     <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--danger-light); color: var(--danger); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
                         <i class="fas fa-phone-alt"></i>
                     </div>
@@ -117,20 +117,48 @@
                     </div>
                 </div>
 
-                <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem;">
-                    <!-- 1. National Emergency Response Support System (112) -->
+                <!-- Dynamic Device Notice Banner -->
+                <div id="deviceNotice" style="padding: 0.85rem 1.15rem; background: var(--bg-main); border-left: 4px solid var(--primary); border-radius: var(--radius-sm); margin-bottom: 1.25rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 0.25rem;">
+                        <i id="deviceIcon" class="fas fa-laptop" style="color: var(--primary);"></i>
+                        <span id="deviceTitle">Desktop / Laptop Detected</span>
+                    </div>
+                    <p id="deviceText" style="font-size: 0.825rem; color: var(--text-secondary); margin: 0; line-height: 1.45;">
+                        A computer cannot place cellular phone calls directly. Use the official <strong>Web Emergency Request</strong> options below, or dial <strong>112</strong> from any mobile/landline phone.
+                    </p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                    <!-- 1. National Emergency Response Support System (112) - Primary Service -->
                     <div style="padding: 1.5rem; background: var(--danger-light); border: 2px solid var(--danger); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
                             <div>
                                 <span class="badge badge-danger" style="margin-bottom: 0.35rem; font-size: 0.75rem; text-transform: uppercase;">All-in-One Emergency</span>
-                                <h4 style="font-size: 1.05rem; color: var(--danger); margin-top: 0.2rem;">National Emergency Response Support System</h4>
+                                <h4 style="font-size: 1.05rem; color: var(--danger); margin-top: 0.2rem;">National Emergency Response Support System (ERSS)</h4>
                             </div>
-                            <span style="font-weight: 800; color: var(--danger); font-size: 1.6rem; margin-left: 0.5rem;">112</span>
+                            <div style="text-align: right;">
+                                <span style="font-weight: 800; color: var(--danger); font-size: 1.6rem; display: block; line-height: 1;">112</span>
+                                <span style="font-size: 0.7rem; color: var(--text-muted);">Toll-Free</span>
+                            </div>
                         </div>
-                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">Police, Fire & Rescue, Medical and other emergency assistance across India.</p>
-                        <a href="tel:112" class="btn btn-danger btn-lg" style="width: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                            <i class="fas fa-phone"></i> Call 112
-                        </a>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.15rem; line-height: 1.45;">
+                            Police, Fire & Rescue, Medical and other emergency assistance across India. Supported via voice call, SMS, email, web request, and the 112 India app.
+                        </p>
+                        
+                        <!-- Desktop & Mobile Adaptive Action Buttons -->
+                        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                            <a href="https://112.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-lg" style="width: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                <i class="fas fa-globe"></i> Request Emergency Help Online (112.gov.in)
+                            </a>
+                            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                                <a href="https://112.gov.in/app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; min-width: 140px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                    <i class="fas fa-mobile-alt"></i> 112 India App
+                                </a>
+                                <a href="tel:112" class="btn btn-secondary" style="flex: 1; min-width: 140px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                    <i class="fas fa-phone"></i> Call 112 (Phone)
+                                </a>
+                            </div>
+                        </div>
                     </div>
                     
                     <!-- 2. Tele-MANAS Mental Health Support (14416) -->
@@ -143,9 +171,14 @@
                             <span style="font-weight: 800; color: var(--purple); font-size: 1.35rem; margin-left: 0.5rem;">14416</span>
                         </div>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.85rem;">Government of India mental-health support and counselling service.</p>
-                        <a href="tel:14416" class="btn" style="background: var(--purple); color: white; width: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                            <i class="fas fa-headset"></i> Call 14416
-                        </a>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                            <a href="https://telemanas.mohfw.gov.in" target="_blank" rel="noopener noreferrer" class="btn" style="background: var(--purple); color: white; flex: 1; min-width: 150px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-info-circle"></i> Tele-MANAS Portal
+                            </a>
+                            <a href="tel:14416" class="btn btn-secondary" style="flex: 1; min-width: 130px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-phone"></i> Call 14416
+                            </a>
+                        </div>
                     </div>
                     
                     <!-- 3. Women Helpline (181) -->
@@ -153,13 +186,19 @@
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
                             <div>
                                 <h4 style="font-size: 1rem; color: var(--primary);">Women Helpline</h4>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">24/7 National Emergency Referral</span>
                             </div>
                             <span style="font-weight: 800; color: var(--primary); font-size: 1.35rem; margin-left: 0.5rem;">181</span>
                         </div>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.85rem;">Support and assistance for women in distress, including emergency referral.</p>
-                        <a href="tel:181" class="btn btn-secondary" style="width: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                            <i class="fas fa-female"></i> Call 181
-                        </a>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                            <a href="https://ncw.nic.in" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; min-width: 130px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-globe"></i> NCW Portal
+                            </a>
+                            <a href="tel:181" class="btn btn-secondary" style="flex: 1; min-width: 130px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-phone"></i> Call 181
+                            </a>
+                        </div>
                     </div>
 
                     <!-- 4. Child Helpline (1098) -->
@@ -167,13 +206,19 @@
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
                             <div>
                                 <h4 style="font-size: 1rem; color: var(--accent);">Child Helpline</h4>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Ministry of Women & Child Development</span>
                             </div>
                             <span style="font-weight: 800; color: var(--accent); font-size: 1.35rem; margin-left: 0.5rem;">1098</span>
                         </div>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.85rem;">24/7 support for children in distress or at risk.</p>
-                        <a href="tel:1098" class="btn btn-secondary" style="width: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                            <i class="fas fa-child"></i> Call 1098
-                        </a>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                            <a href="https://childlineindia.org" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; min-width: 130px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-globe"></i> Childline Portal
+                            </a>
+                            <a href="tel:1098" class="btn btn-secondary" style="flex: 1; min-width: 130px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-phone"></i> Call 1098
+                            </a>
+                        </div>
                     </div>
 
                     <!-- 5. National Ambulance Service (102) -->
@@ -181,20 +226,26 @@
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
                             <div>
                                 <h4 style="font-size: 1rem; color: var(--secondary);">National Ambulance Service</h4>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">National Health Mission</span>
                             </div>
                             <span style="font-weight: 800; color: var(--secondary); font-size: 1.35rem; margin-left: 0.5rem;">102</span>
                         </div>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.85rem;">National ambulance service for medical emergencies.</p>
-                        <a href="tel:102" class="btn btn-success" style="width: 100%; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                            <i class="fas fa-ambulance"></i> Call 102
-                        </a>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                            <a href="https://nhm.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; min-width: 130px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-globe"></i> NHM Portal
+                            </a>
+                            <a href="tel:102" class="btn btn-success" style="flex: 1; min-width: 130px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.85rem;">
+                                <i class="fas fa-ambulance"></i> Call 102
+                            </a>
+                        </div>
                     </div>
 
-                    <!-- Important Bottom Note -->
-                    <div style="padding: 0.85rem 1rem; background: var(--bg-main); border: 1px dashed var(--border-color); border-radius: var(--radius-sm); text-align: center; margin-top: 0.5rem;">
-                        <p style="font-size: 0.825rem; color: var(--text-secondary); margin: 0;">
-                            <i class="fas fa-info-circle" style="color: var(--danger); margin-right: 0.35rem;"></i>
-                            For immediate danger or a life-threatening emergency in India, call <strong>112</strong>.
+                    <!-- Required Advisory Note -->
+                    <div style="padding: 1rem 1.15rem; background: var(--bg-main); border: 1px dashed var(--border-color); border-radius: var(--radius-sm); text-align: center; margin-top: 0.5rem;">
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">
+                            <i class="fas fa-shield-alt" style="color: var(--danger); margin-right: 0.35rem;"></i>
+                            For immediate danger in India, use the official 112 emergency service. On a phone, you can call 112. On a laptop, use the official web-based emergency request option.
                         </p>
                     </div>
                 </div>
@@ -240,11 +291,25 @@
                     <i class="fas fa-exclamation-circle"></i>
                 </div>
                 <h2 style="color: var(--danger); margin-bottom: 0.5rem;">Emergency Alert Logged</h2>
-                <p style="margin-bottom: 2rem; color: var(--text-secondary); font-size: 0.95rem;">Your SOS alert has been recorded. Please reach out to your emergency contacts or call the emergency services below immediately.</p>
-                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                    <a href="tel:112" class="btn btn-danger btn-lg" style="text-decoration: none;"><i class="fas fa-phone"></i> Call 112</a>
-                    <button onclick="closeEmergencyModal()" class="btn btn-secondary btn-lg">Close Alert Window</button>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.95rem;">
+                    Your SOS alert has been recorded in Pure Path. If you need urgent assistance, access official Indian emergency services below:
+                </p>
+                
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <a href="https://112.gov.in" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-lg" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        <i class="fas fa-globe"></i> Request Emergency Help Online (112.gov.in)
+                    </a>
+                    <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="tel:112" class="btn btn-secondary" style="text-decoration: none; flex: 1; min-width: 140px; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+                            <i class="fas fa-phone"></i> Call 112 (Phone)
+                        </a>
+                        <a href="https://112.gov.in/app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none; flex: 1; min-width: 140px; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+                            <i class="fas fa-mobile-alt"></i> 112 India App
+                        </a>
+                    </div>
                 </div>
+
+                <button onclick="closeEmergencyModal()" class="btn btn-secondary" style="width: 100%;">Close Alert Window</button>
             </div>
         </div>
     </main>

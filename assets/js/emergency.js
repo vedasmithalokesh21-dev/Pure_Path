@@ -189,7 +189,27 @@ function showAffirmations() {
     if (typeof showNotification === 'function') showNotification(`Affirmation: ${randomAffirmation}`, 'success');
 }
 
+function updateDeviceUI() {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+                     (window.matchMedia && window.matchMedia('(max-width: 768px)').matches && window.matchMedia('(pointer: coarse)').matches);
+    
+    const noticeIcon = document.getElementById('deviceIcon');
+    const noticeTitle = document.getElementById('deviceTitle');
+    const noticeText = document.getElementById('deviceText');
+    
+    if (isMobile) {
+        if (noticeIcon) noticeIcon.className = 'fas fa-mobile-alt';
+        if (noticeTitle) noticeTitle.textContent = 'Mobile Device Detected';
+        if (noticeText) noticeText.innerHTML = 'You can tap <strong>Call 112</strong> or any helpline button to dial directly from this phone.';
+    } else {
+        if (noticeIcon) noticeIcon.className = 'fas fa-laptop';
+        if (noticeTitle) noticeTitle.textContent = 'Desktop / Laptop Detected';
+        if (noticeText) noticeText.innerHTML = 'A computer cannot place cellular phone calls directly. Use the official <strong>Web Emergency Request</strong> options below, or dial <strong>112</strong> from any mobile/landline phone.';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    updateDeviceUI();
     fetchContacts();
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('emergency') === 'true') {
