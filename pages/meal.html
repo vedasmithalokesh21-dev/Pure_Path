@@ -3,110 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meal Planner - Pure Path</title>
+    <title>Nutritious Meal Planner - Pure Path</title>
+    <meta name="description" content="Log daily meals, track calories toward your nutritional goals, and explore healthy recipe suggestions.">
     <link rel="stylesheet" href="../assets/css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header class="header">
         <div class="nav-container">
-            <div class="logo">
+            <a href="../index.html" class="logo">
                 <img src="../logo.jpeg" alt="Pure Path Logo">
                 <h1>Pure Path</h1>
-            </div>
+            </a>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="../services.html"><i class="fas fa-heart"></i> Services</a></li>
-                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <!-- Dynamically rendered -->
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <section class="hero">
-            <h1><i class="fas fa-utensils"></i> Meal Planner</h1>
-            <p>Create personalized meal plans for optimal nutrition</p>
+        <!-- Hero Banner -->
+        <section class="hero" style="background: linear-gradient(135deg, #b45309 0%, #d97706 100%);">
+            <div class="hero-badge" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: #ffffff;">
+                <i class="fas fa-utensils"></i> Nutrition & Calorie Tracking
+            </div>
+            <h1>Nutritious Meal Planner</h1>
+            <p>Track your daily calories, log whole-food meals, and discover wholesome chef-curated recipes.</p>
         </section>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
-            <!-- Meal Planning -->
-            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
-                <h2><i class="fas fa-calendar-week"></i> Weekly Meal Plan</h2>
-                <div style="margin: 1rem 0;">
-                    <select id="mealType" style="width: 100%; padding: 0.5rem; border-radius: 5px;">
-                        <option value="breakfast">Breakfast</option>
-                        <option value="lunch">Lunch</option>
-                        <option value="dinner">Dinner</option>
-                        <option value="snack">Snack</option>
-                    </select>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 2rem 0;">
+            <!-- Food Log Form Card -->
+            <div class="card" style="padding: 2rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div>
+                        <h2>Log Food Item</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Add food & calorie count</p>
+                    </div>
                 </div>
-                <div style="margin: 1rem 0;">
-                    <select id="dayOfWeek" style="width: 100%; padding: 0.5rem; border-radius: 5px;">
-                        <option value="monday">Monday</option>
-                        <option value="tuesday">Tuesday</option>
-                        <option value="wednesday">Wednesday</option>
-                        <option value="thursday">Thursday</option>
-                        <option value="friday">Friday</option>
-                        <option value="saturday">Saturday</option>
-                        <option value="sunday">Sunday</option>
-                    </select>
+
+                <div class="form-group">
+                    <label for="foodItem"><i class="fas fa-apple-alt" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Food / Meal Description</label>
+                    <input type="text" id="foodItem" placeholder="e.g. Avocado Toast with Poached Egg" required>
                 </div>
-                <div style="margin: 1rem 0;">
-                    <input type="text" id="mealName" placeholder="Meal name" style="width: 100%; padding: 0.5rem; border-radius: 5px;">
+                <div class="form-group">
+                    <label for="calories"><i class="fas fa-fire" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Calories (kcal)</label>
+                    <input type="number" id="calories" placeholder="e.g. 380" required>
                 </div>
-                <button onclick="addMeal()" class="btn">Add to Plan</button>
-                <button onclick="generatePlan()" class="btn btn-secondary">Generate Healthy Plan</button>
-                
-                <div id="mealPlan" style="margin-top: 2rem;">
-                    <h3>This Week's Plan</h3>
-                    <div id="planDisplay"></div>
+                <button onclick="logFood()" class="btn btn-lg" style="background: var(--accent); width: 100%;">
+                    <i class="fas fa-plus"></i> Add to Today's Food Log
+                </button>
+
+                <!-- Calorie Target Summary Box -->
+                <div style="margin-top: 2rem; padding: 1.25rem; background: var(--accent-light); border: 1px solid var(--accent-border); border-radius: var(--radius-md);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="color: var(--accent); font-size: 0.95rem;">Daily Calorie Summary</h4>
+                        <span style="font-weight: 800; font-size: 1.2rem; color: var(--accent);">
+                            <span id="totalCalories">0</span> / 2000 kcal
+                        </span>
+                    </div>
+                    <div class="progress-container" style="margin-top: 0.75rem; height: 10px; background: #fef3c7;">
+                        <div class="progress-bar" id="calorieProgress" style="width: 0%; background: var(--accent);"></div>
+                    </div>
+                </div>
+
+                <!-- Food Log Display -->
+                <div style="margin-top: 1.75rem;">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-secondary);">Today's Logged Items</h4>
+                    <div id="logDisplay" style="min-height: 80px; max-height: 240px; overflow-y: auto;">
+                        <p style="color: var(--text-muted); font-style: italic;">No food logged today</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Nutrition Tracker -->
-            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
-                <h2><i class="fas fa-chart-pie"></i> Nutrition Tracker</h2>
-                <div style="margin: 1rem 0;">
-                    <input type="text" id="foodItem" placeholder="Food item" style="width: 100%; padding: 0.5rem; border-radius: 5px;">
-                </div>
-                <div style="margin: 1rem 0;">
-                    <input type="number" id="calories" placeholder="Calories" style="width: 100%; padding: 0.5rem; border-radius: 5px;">
-                </div>
-                <button onclick="logFood()" class="btn">Log Food</button>
-                
-                <div id="nutritionStats" style="margin-top: 2rem; padding: 1rem; background: rgba(237, 137, 54, 0.1); border-radius: 8px;">
-                    <h4>Daily Nutrition</h4>
-                    <p>Calories: <span id="totalCalories">0</span> / 2000</p>
-                    <div class="progress-container">
-                        <div class="progress-bar" id="calorieProgress" style="width: 0%;"></div>
+            <!-- Healthy Recipe Ideas Card -->
+            <div class="card" style="padding: 2rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-light); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h2>Healthy Meal Ideas</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Quick 1-click recipes</p>
                     </div>
                 </div>
                 
-                <div id="foodLog" style="margin-top: 1rem;">
-                    <h4>Today's Food Log</h4>
-                    <div id="logDisplay"></div>
+                <div id="recipeGrid" style="display: grid; grid-template-columns: 1fr; gap: 1rem; max-height: 480px; overflow-y: auto; padding-right: 0.25rem;">
+                    <!-- Rendered by meal.js -->
                 </div>
-            </div>
-        </div>
-
-        <!-- Healthy Recipes -->
-        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
-            <h3><i class="fas fa-book-open"></i> Healthy Recipe Suggestions</h3>
-            <div id="recipeGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-                <!-- Recipes will be populated here -->
             </div>
         </div>
     </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../dashboard.html">Dashboard</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
-    <script src="../assets/js/meal.js"></script>
     <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/meal.js"></script>
 </body>
 </html>

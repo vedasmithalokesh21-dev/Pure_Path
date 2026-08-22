@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - Pure Path</title>
+    <meta name="description" content="Reach out to the Pure Path team for assistance, feedback, or general inquiries regarding your wellness tracking experience.">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header class="header">
         <div class="nav-container">
-            <div class="logo">
+            <a href="index.html" class="logo">
                 <img src="logo.jpeg" alt="Pure Path Logo">
                 <h1>Pure Path</h1>
-            </div>
+            </a>
             <nav>
                 <ul class="nav-menu">
+                    <!-- Dynamically rendered -->
                     <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
                     <li><a href="services.html"><i class="fas fa-heart"></i> Services</a></li>
-                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a></li>
                 </ul>
             </nav>
         </div>
@@ -26,121 +28,102 @@
 
     <main class="container">
         <section class="hero">
-            <h1><i class="fas fa-envelope"></i> Get in Touch</h1>
-            <p>We're here to support your health journey</p>
+            <div class="hero-badge">
+                <i class="fas fa-headset"></i> We're Here For You
+            </div>
+            <h1>Get in Touch with Our Team</h1>
+            <p>Have questions, feedback, or need technical assistance with your health tracking? Reach out and we'll reply promptly.</p>
         </section>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 3rem 0;">
-            <!-- Contact Form -->
-            <div class="form-container">
-                <h2 style="text-align: center; color: #4a5568; margin-bottom: 2rem;">Send us a Message</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 3rem 0;">
+            <!-- Contact Form Card -->
+            <div class="form-container" style="max-width: 100%; margin: 0;">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="badge badge-primary" style="margin-bottom: 0.5rem;">Support Desk</span>
+                    <h2>Send Us a Message</h2>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary);">We usually respond within 24 business hours.</p>
+                </div>
+                
                 <form id="contactForm">
                     <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" required>
+                        <label for="name"><i class="fas fa-user" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Jane Doe" required>
                     </div>
                     <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" required>
+                        <label for="email"><i class="fas fa-envelope" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
                     </div>
                     <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <select id="subject" name="subject" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px;">
+                        <label for="subject"><i class="fas fa-tag" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Subject Topic</label>
+                        <select id="subject" name="subject">
                             <option value="">Select a topic</option>
                             <option value="general">General Inquiry</option>
                             <option value="support">Technical Support</option>
-                            <option value="feedback">Feedback</option>
+                            <option value="feedback">Feedback & Suggestions</option>
                             <option value="feature">Feature Request</option>
                             <option value="bug">Report a Bug</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; resize: vertical;" required></textarea>
+                        <label for="message"><i class="fas fa-comment-alt" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Describe your inquiry in detail..." required></textarea>
                     </div>
-                    <button type="submit" class="btn" style="width: 100%;">
+                    <button type="submit" class="btn btn-lg" style="width: 100%;">
                         <i class="fas fa-paper-plane"></i> Send Message
                     </button>
                 </form>
             </div>
 
-            <!-- Contact Information -->
-            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
-                <h2 style="color: #4a5568; margin-bottom: 2rem;">Contact Information</h2>
-                
-                <div style="space-y: 2rem;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
-                        <div style="background: #667eea; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h3>Email</h3>
-                            <p style="color: #718096;">support@purepath.com</p>
-                        </div>
+            <!-- Contact Details Card -->
+            <div style="background: var(--surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="margin-bottom: 2rem;">
+                        <span class="badge badge-secondary" style="margin-bottom: 0.5rem;">Direct Channels</span>
+                        <h2>Contact Channels</h2>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary);">Connect through our official support avenues.</p>
                     </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+                        <div style="display: flex; align-items: center; gap: 1.25rem;">
+                            <div style="background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email Support</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">support@purepath.com</p>
+                            </div>
+                        </div>
 
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
-                        <div style="background: #48bb78; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-phone"></i>
+                        <div style="display: flex; align-items: center; gap: 1.25rem;">
+                            <div style="background: var(--secondary-light); color: var(--secondary); border: 1px solid var(--secondary-border); width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Direct Phone Line</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">+1 (555) 123-4567</p>
+                            </div>
                         </div>
-                        <div>
-                            <h3>Phone</h3>
-                            <p style="color: #718096;">+1 (555) 123-4567</p>
-                        </div>
-                    </div>
 
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
-                        <div style="background: #ed8936; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <div>
-                            <h3>Support Hours</h3>
-                            <p style="color: #718096;">Monday - Friday: 9AM - 6PM EST</p>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
-                        <div style="background: #9f7aea; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-comments"></i>
-                        </div>
-                        <div>
-                            <h3>Live Chat</h3>
-                            <p style="color: #718096;">Available 24/7 on our website</p>
+                        <div style="display: flex; align-items: center; gap: 1.25rem;">
+                            <div style="background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Operational Hours</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.95rem;">Monday – Friday: 9:00 AM – 6:00 PM EST</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
-                    <h3 style="margin-bottom: 1rem;">Follow Us</h3>
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-main);">Community & Socials</h4>
                     <div style="display: flex; gap: 1rem;">
-                        <a href="#" style="color: #3b82f6; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
-                        <a href="#" style="color: #1da1f2; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
-                        <a href="#" style="color: #0077b5; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" style="color: #e4405f; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: #3b82f6; font-size: 1.4rem; background: var(--bg-main); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: #0284c7; font-size: 1.4rem; background: var(--bg-main); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: #0077b5; font-size: 1.4rem; background: var(--bg-main); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" style="color: #e1306c; font-size: 1.4rem; background: var(--bg-main); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);"><i class="fab fa-instagram"></i></a>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- FAQ Section -->
-        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
-            <h2 style="text-align: center; color: #4a5568; margin-bottom: 2rem;">Frequently Asked Questions</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-                <div>
-                    <h4><i class="fas fa-question-circle" style="color: #667eea;"></i> How do I get started?</h4>
-                    <p>Simply visit our services page and choose the health tracking tools that interest you. No registration required!</p>
-                </div>
-                <div>
-                    <h4><i class="fas fa-shield-alt" style="color: #48bb78;"></i> Is my data secure?</h4>
-                    <p>Yes! All your health data is stored locally on your device and never shared with third parties.</p>
-                </div>
-                <div>
-                    <h4><i class="fas fa-mobile-alt" style="color: #ed8936;"></i> Is Pure Path mobile-friendly?</h4>
-                    <p>Absolutely! Our platform works seamlessly on all devices - desktop, tablet, and mobile.</p>
-                </div>
-                <div>
-                    <h4><i class="fas fa-heart" style="color: #e53e3e;"></i> What health areas do you cover?</h4>
-                    <p>We cover hydration, sleep, nutrition, stress management, daily routines, and emergency support.</p>
                 </div>
             </div>
         </div>
@@ -148,26 +131,32 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
-            <p>Empowering healthier lives through technology</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
+    <script src="assets/js/main.js"></script>
     <script>
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Simulate form submission
-            const formData = new FormData(this);
-            const name = formData.get('name');
-            
-            // Show success message
-            showNotification(`Thank you ${name}! Your message has been received. We'll get back to you within 24 hours.`, 'success');
-            
-            // Reset form
+            const name = document.getElementById('name').value;
+            showNotification(`Thank you, ${name}! Your message has been received.`, 'success');
             this.reset();
         });
     </script>
-    <script src="assets/js/main.js"></script>
 </body>
 </html>

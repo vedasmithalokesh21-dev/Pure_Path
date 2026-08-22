@@ -3,99 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pure Path - Your Health Tracker</title>
+    <title>Pure Path - Modern Health & Wellness Companion</title>
+    <meta name="description" content="Pure Path is your comprehensive daily wellness companion for hydration tracking, sleep optimization, routine building, meal planning, and AI health assistance.">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header class="header">
         <div class="nav-container">
-            <div class="logo">
+            <a href="index.html" class="logo">
                 <img src="logo.jpeg" alt="Pure Path Logo">
                 <h1>Pure Path</h1>
-            </div>
+            </a>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <!-- Rendered dynamically by main.js -->
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
                     <li><a href="services.html"><i class="fas fa-heart"></i> Services</a></li>
                     <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                    <li><a href="login.html" class="btn btn-sm" style="margin-left: 0.25rem;"><i class="fas fa-user-plus"></i> Sign Up Free</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="container">
+        <!-- Hero Section -->
         <section class="hero">
-            <h1>Welcome to Pure Path</h1>
-            <p>Your comprehensive health tracking companion for a better lifestyle</p>
-            <a href="services.html" class="btn">Explore Services</a>
-            <a href="#features" class="btn btn-secondary">Learn More</a>
-        </section>
-
-        <section id="features" class="services-grid">
-            <div class="service-card">
-                <i class="fas fa-robot fa-3x" style="color: #667eea; margin-bottom: 1rem;"></i>
-                <h3>AI Health Assistant</h3>
-                <p>Get personalized health advice and answers to your wellness questions through our intelligent assistant</p>
+            <div class="hero-badge">
+                <i class="fas fa-sparkles"></i> All-In-One Health & Wellness Platform
             </div>
-
-            <div class="service-card">
-                <i class="fas fa-calendar-alt fa-3x" style="color: #48bb78; margin-bottom: 1rem;"></i>
-                <h3>Daily Routine Builder</h3>
-                <p>Create and manage your daily wellness routine with smart reminders and progress tracking</p>
-            </div>
-
-            <div class="service-card">
-                <i class="fas fa-bed fa-3x" style="color: #9f7aea; margin-bottom: 1rem;"></i>
-                <h3>Sleep Optimizer</h3>
-                <p>Monitor your sleep patterns and get tips for better rest quality and peaceful nights</p>
-            </div>
-
-            <div class="service-card">
-                <i class="fas fa-utensils fa-3x" style="color: #ed8936; margin-bottom: 1rem;"></i>
-                <h3>Meal Planner</h3>
-                <p>Create personalized meal plans that align with your health goals and dietary preferences</p>
-            </div>
-
-            <div class="service-card">
-                <i class="fas fa-heart fa-3x" style="color: #e53e3e; margin-bottom: 1rem;"></i>
-                <h3>Stress Relief Center</h3>
-                <p>Access mindfulness exercises, breathing techniques, and stress management tools</p>
-            </div>
-
-            <div class="service-card">
-                <i class="fas fa-tint fa-3x" style="color: #3182ce; margin-bottom: 1rem;"></i>
-                <h3>Hydration Tracker</h3>
-                <p>Stay properly hydrated with our smart water intake monitoring and reminders</p>
+            <h1>Your Calm, Intelligent Path to Daily Wellness</h1>
+            <p>Empowering healthier lives through smart hydration tracking, sleep optimization, balanced routine scheduling, and personalized AI wellness assistance.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1;">
+                <a href="login.html" class="btn btn-lg"><i class="fas fa-arrow-right"></i> Start Your Journey Free</a>
+                <a href="services.html" class="btn btn-secondary btn-lg"><i class="fas fa-compass"></i> Explore All Modules</a>
             </div>
         </section>
 
-        <section style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 3rem; margin: 3rem 0; text-align: center;">
-            <h2 style="color: #4a5568; margin-bottom: 2rem;">Why Choose Pure Path?</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-                <div>
-                    <i class="fas fa-shield-alt fa-2x" style="color: #48bb78; margin-bottom: 1rem;"></i>
-                    <h3>Secure & Private</h3>
-                    <p>Your health data is protected with industry-standard security measures</p>
+        <!-- Feature Pillars Grid -->
+        <section id="features" style="margin: 3.5rem 0;">
+            <div style="text-align: center; max-width: 640px; margin: 0 auto 2.5rem auto;">
+                <span class="badge badge-primary" style="margin-bottom: 0.5rem;">Wellness Ecosystem</span>
+                <h2>Comprehensive Daily Health Tools</h2>
+                <p>Designed with clinical clarity and calming simplicity to help you achieve sustainable vitality.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- AI Assistant -->
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--primary-light); color: var(--primary); border-color: var(--primary-border);">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <span class="badge badge-primary" style="align-self: flex-start; margin-bottom: 0.75rem;">Intelligent Guidance</span>
+                    <h3>AI Health Assistant</h3>
+                    <p>Get personalized wellness advice, nutrition insights, and habit coaching tailored to your lifestyle 24/7.</p>
+                    <a href="pages/ai-assistant.html" class="btn btn-secondary"><i class="fas fa-comments"></i> Try Assistant</a>
                 </div>
-                <div>
-                    <i class="fas fa-mobile-alt fa-2x" style="color: #667eea; margin-bottom: 1rem;"></i>
-                    <h3>Easy to Use</h3>
-                    <p>Intuitive interface designed for users of all ages and technical backgrounds</p>
+
+                <!-- Daily Routine -->
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--secondary-light); color: var(--secondary); border-color: var(--secondary-border);">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <span class="badge badge-secondary" style="align-self: flex-start; margin-bottom: 0.75rem;">Habit Builder</span>
+                    <h3>Daily Routine Builder</h3>
+                    <p>Create and customize your daily wellness schedule with smart browser notifications and completion progress.</p>
+                    <a href="pages/routine.html" class="btn btn-secondary"><i class="fas fa-tasks"></i> Build Routine</a>
                 </div>
-                <div>
-                    <i class="fas fa-chart-line fa-2x" style="color: #ed8936; margin-bottom: 1rem;"></i>
-                    <h3>Track Progress</h3>
-                    <p>Visualize your health journey with comprehensive analytics and insights</p>
+
+                <!-- Sleep Optimizer -->
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--purple-light); color: var(--purple); border-color: var(--purple-border);">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <span class="badge badge-purple" style="align-self: flex-start; margin-bottom: 0.75rem;">Rest Recovery</span>
+                    <h3>Sleep Optimizer</h3>
+                    <p>Monitor your sleep duration, score rest quality, and unwind with ambient soundscapes and 4-7-8 breathing.</p>
+                    <a href="pages/sleep.html" class="btn btn-secondary"><i class="fas fa-bed"></i> Optimize Sleep</a>
+                </div>
+
+                <!-- Meal Planner -->
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--accent-light); color: var(--accent); border-color: var(--accent-border);">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <span class="badge badge-accent" style="align-self: flex-start; margin-bottom: 0.75rem;">Nutrition & Calorie</span>
+                    <h3>Nutritious Meal Planner</h3>
+                    <p>Log your meals, track daily caloric intake against targets, and discover healthy whole-food recipes.</p>
+                    <a href="pages/meal.html" class="btn btn-secondary"><i class="fas fa-apple-alt"></i> Plan Meals</a>
+                </div>
+
+                <!-- Stress Relief -->
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--danger-light); color: var(--danger); border-color: var(--danger-border);">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <span class="badge badge-danger" style="align-self: flex-start; margin-bottom: 0.75rem;">Mindfulness Center</span>
+                    <h3>Stress & Anxiety Relief</h3>
+                    <p>Access guided box breathing, sensory 5-4-3-2-1 grounding, affirmations, and periodic stress level check-ins.</p>
+                    <a href="pages/stress.html" class="btn btn-secondary"><i class="fas fa-heart"></i> Find Calm</a>
+                </div>
+
+                <!-- Hydration Tracker -->
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--cyan-light); color: var(--cyan); border-color: var(--cyan-border);">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <span class="badge" style="background: var(--cyan-light); color: var(--cyan); border: 1px solid var(--cyan-border); align-self: flex-start; margin-bottom: 0.75rem;">Hydration Tracker</span>
+                    <h3>Hydration Tracker</h3>
+                    <p>Stay properly hydrated with interactive glass counters, custom volume logging, and streak tracking.</p>
+                    <a href="pages/water.html" class="btn btn-secondary"><i class="fas fa-glass-water"></i> Track Water</a>
                 </div>
             </div>
+        </section>
+
+        <!-- Why Choose Pure Path Section -->
+        <section style="background: var(--surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 3.5rem 2rem; margin: 3rem 0; box-shadow: var(--shadow-sm);">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto 3rem auto;">
+                <span class="badge badge-secondary" style="margin-bottom: 0.5rem;">Why Pure Path</span>
+                <h2>Designed for Real Everyday Well-being</h2>
+                <p>Pure Path brings clarity and purpose to your daily health without clutter or complexity.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div style="padding: 1.75rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--secondary-light); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Private & Secure</h3>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">Your health data is isolated and protected with industry-standard encryption and secure session controls.</p>
+                </div>
+
+                <div style="padding: 1.75rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem;">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Effortlessly Intuitive</h3>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">Clean, distraction-free UI tailored for seamless interaction on mobile, tablet, and desktop screens.</p>
+                </div>
+
+                <div style="padding: 1.75rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Actionable Insights</h3>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">Visualize your hydration, sleep trends, nutrition, and routine progress in one synchronized dashboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: var(--radius-lg); padding: 3rem 2rem; text-align: center; color: white; margin: 3rem 0; border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-md);">
+            <h2 style="color: white; font-size: 2rem; margin-bottom: 0.75rem;">Ready to Take Charge of Your Wellness?</h2>
+            <p style="color: #94a3b8; max-width: 550px; margin: 0 auto 1.75rem auto;">Create your free Pure Path account today and build a healthier, balanced daily routine.</p>
+            <a href="login.html" class="btn btn-lg"><i class="fas fa-user-plus"></i> Join Pure Path Today</a>
         </section>
     </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
-            <p>Empowering healthier lives through technology</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 

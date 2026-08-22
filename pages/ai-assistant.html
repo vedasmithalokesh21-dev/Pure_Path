@@ -4,78 +4,120 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Health Assistant - Pure Path</title>
+    <meta name="description" content="24/7 intelligent wellness companion for personalized lifestyle, nutrition, hydration, and habit questions.">
     <link rel="stylesheet" href="../assets/css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .ai-message {
+            background: #ffffff;
+            padding: 1.15rem 1.35rem;
+            border-radius: 16px 16px 16px 4px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary);
+            color: var(--text-main);
+            max-width: 85%;
+            align-self: flex-start;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-xs);
+            line-height: 1.6;
+        }
+        
+        .user-message {
+            background: var(--primary-light);
+            padding: 1.15rem 1.35rem;
+            border-radius: 16px 16px 4px 16px;
+            border: 1px solid var(--primary-border);
+            border-right: 4px solid var(--primary);
+            color: var(--text-main);
+            max-width: 85%;
+            align-self: flex-end;
+            text-align: right;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-xs);
+            line-height: 1.6;
+        }
+        
+        .typing {
+            opacity: 0.8;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+    </style>
 </head>
 <body>
     <header class="header">
         <div class="nav-container">
-            <div class="logo">
+            <a href="../index.html" class="logo">
                 <img src="../logo.jpeg" alt="Pure Path Logo">
                 <h1>Pure Path</h1>
-            </div>
+            </a>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="../services.html"><i class="fas fa-heart"></i> Services</a></li>
-                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <!-- Dynamically rendered -->
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <section class="hero">
-            <h1><i class="fas fa-robot"></i> AI Health Assistant</h1>
-            <p>Get personalized health advice and wellness guidance</p>
+        <!-- Hero Banner -->
+        <section class="hero" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);">
+            <div class="hero-badge" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: #ffffff;">
+                <i class="fas fa-robot"></i> 24/7 Intelligent Wellness Coach
+            </div>
+            <h1>AI Health & Wellness Assistant</h1>
+            <p>Your knowledgeable companion for personalized habit insights, sleep tips, and nutritional advice.</p>
         </section>
 
-        <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem; margin: 2rem auto; max-width: 800px;">
-            <div id="chatContainer" style="height: 400px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; background: #f8fbff;">
+        <!-- Chat Container Card -->
+        <div class="card" style="margin: 2rem auto; max-width: 900px; padding: 2rem;">
+            <!-- Scrollable Conversation Window -->
+            <div id="chatContainer" style="height: 440px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem; background: var(--bg-main); display: flex; flex-direction: column; gap: 1rem;">
                 <div class="ai-message">
-                    <strong>AI Assistant:</strong> Hello! I'm your health assistant. I can help you with wellness questions, provide health tips, and guide you through healthy lifestyle choices. What would you like to know?
+                    <strong>AI Assistant:</strong> Hello! I'm your Pure Path wellness companion. I can answer questions regarding hydration, sleep quality, meal nutrition, workout timing, and stress management. How can I assist your health goals today?
                 </div>
             </div>
             
-            <div style="display: flex; gap: 1rem;">
-                <input type="text" id="userInput" placeholder="Ask me about health, nutrition, exercise, or wellness..." style="flex: 1; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 8px;" onkeypress="handleKeyPress(event)">
-                <button onclick="sendMessage()" class="btn">
+            <!-- Message Input Form -->
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <input type="text" id="userInput" placeholder="Ask about nutrition, workout ideas, sleep habits, or stress..." style="flex: 1; min-width: 260px; padding: 0.85rem 1.25rem; border: 1px solid var(--border-color); border-radius: var(--radius-full); font-size: 0.95rem;" onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()" class="btn btn-lg">
                     <i class="fas fa-paper-plane"></i> Send
                 </button>
-                <button onclick="startVoiceInput()" class="btn btn-secondary" id="voiceBtn">
+                <button onclick="startVoiceInput()" class="btn btn-secondary btn-lg" id="voiceBtn">
                     <i class="fas fa-microphone"></i> Voice
                 </button>
             </div>
             
-            <div style="margin-top: 1rem;">
-                <h4>Quick Questions:</h4>
-                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-                    <button onclick="askQuestion('How much water should I drink daily?')" class="btn btn-secondary" style="font-size: 0.8rem;">Water intake</button>
-                    <button onclick="askQuestion('What are good exercises for beginners?')" class="btn btn-secondary" style="font-size: 0.8rem;">Exercise tips</button>
-                    <button onclick="askQuestion('How can I improve my sleep quality?')" class="btn btn-secondary" style="font-size: 0.8rem;">Sleep better</button>
-                    <button onclick="askQuestion('What foods reduce stress?')" class="btn btn-secondary" style="font-size: 0.8rem;">Stress foods</button>
+            <!-- Quick Inquiry Chips -->
+            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em;">Suggested Inquiries:</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem;">
+                    <button onclick="askQuestion('How much water should I drink daily?')" class="btn btn-secondary btn-sm">💧 Water intake target</button>
+                    <button onclick="askQuestion('What are good beginner morning exercises?')" class="btn btn-secondary btn-sm">🏃 Morning exercises</button>
+                    <button onclick="askQuestion('How can I optimize my deep sleep quality?')" class="btn btn-secondary btn-sm">🌙 Deep sleep optimization</button>
+                    <button onclick="askQuestion('What whole foods help reduce stress and cortisol?')" class="btn btn-secondary btn-sm">🥗 Stress-reducing foods</button>
                 </div>
             </div>
         </div>
 
-        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
-            <h3><i class="fas fa-info-circle"></i> What I Can Help With</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-                <div>
-                    <h4><i class="fas fa-utensils" style="color: #ed8936;"></i> Nutrition Advice</h4>
-                    <p>Meal planning, healthy recipes, dietary guidelines</p>
+        <!-- Key Guidance Pillars Card -->
+        <div class="card" style="margin: 2rem auto; max-width: 900px; padding: 2.5rem;">
+            <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                <i class="fas fa-info-circle" style="color: var(--primary);"></i> Core Guidance Topics
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+                <div style="padding: 1.25rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <h4 style="font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-utensils" style="color: var(--accent);"></i> Nutrition & Meals</h4>
+                    <p style="font-size: 0.875rem; margin-top: 0.35rem; color: var(--text-secondary);">Caloric balancing, macronutrient composition, and wholesome recipe ideas.</p>
                 </div>
-                <div>
-                    <h4><i class="fas fa-dumbbell" style="color: #48bb78;"></i> Exercise Guidance</h4>
-                    <p>Workout routines, fitness tips, activity recommendations</p>
+                <div style="padding: 1.25rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <h4 style="font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-dumbbell" style="color: var(--secondary);"></i> Activity & Habits</h4>
+                    <p style="font-size: 0.875rem; margin-top: 0.35rem; color: var(--text-secondary);">Daily stretching, light cardio intervals, and habit formation principles.</p>
                 </div>
-                <div>
-                    <h4><i class="fas fa-bed" style="color: #9f7aea;"></i> Sleep Optimization</h4>
-                    <p>Sleep hygiene, bedtime routines, rest quality improvement</p>
-                </div>
-                <div>
-                    <h4><i class="fas fa-heart" style="color: #e53e3e;"></i> Stress Management</h4>
-                    <p>Relaxation techniques, mindfulness, anxiety relief</p>
+                <div style="padding: 1.25rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <h4 style="font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-bed" style="color: var(--purple);"></i> Sleep Hygiene</h4>
+                    <p style="font-size: 0.875rem; margin-top: 0.35rem; color: var(--text-secondary);">Circadian rhythm alignment, evening wind-down habits, and relaxation protocols.</p>
                 </div>
             </div>
         </div>
@@ -83,35 +125,25 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../dashboard.html">Dashboard</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
-    <style>
-        .ai-message {
-            background: rgba(102, 126, 234, 0.1);
-            padding: 1rem;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            border-left: 4px solid #667eea;
-        }
-        
-        .user-message {
-            background: rgba(72, 187, 120, 0.1);
-            padding: 1rem;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            border-left: 4px solid #48bb78;
-            text-align: right;
-        }
-        
-        .typing {
-            opacity: 0.7;
-            font-style: italic;
-        }
-    </style>
-
-    <script src="../assets/js/ai-assistant.js"></script>
     <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/ai-assistant.js"></script>
 </body>
 </html>

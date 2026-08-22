@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services - Pure Path</title>
+    <title>Wellness Modules & Services - Pure Path</title>
+    <meta name="description" content="Explore Pure Path's full suite of health and wellness tools including AI assistance, hydration tracking, sleep monitoring, routine scheduling, meal planning, and crisis support.">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header class="header">
         <div class="nav-container">
-            <div class="logo">
+            <a href="index.html" class="logo">
                 <img src="logo.jpeg" alt="Pure Path Logo">
                 <h1>Pure Path</h1>
-            </div>
+            </a>
             <nav>
                 <ul class="nav-menu">
+                    <!-- Dynamically rendered -->
                     <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="services.html"><i class="fas fa-heart"></i> Services</a></li>
+                    <li><a href="services.html" class="active"><i class="fas fa-heart"></i> Services</a></li>
                     <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
                 </ul>
             </nav>
@@ -26,66 +28,110 @@
 
     <main class="container">
         <section class="hero">
-            <h1><i class="fas fa-heart"></i> Health Services</h1>
-            <p>Comprehensive tools to support your wellness journey</p>
+            <div class="hero-badge">
+                <i class="fas fa-th-large"></i> Dedicated Toolset
+            </div>
+            <h1>Comprehensive Wellness Modules</h1>
+            <p>Explore specialized tools crafted to support your mental calm, physical vitality, nutrition discipline, and emergency peace of mind.</p>
         </section>
 
-        <div class="services-grid">
+        <div class="services-grid" style="margin-top: 2rem;">
+            <!-- 1. AI Health Assistant -->
             <div class="service-card">
-                <img src="AIHealthAssisant.jpg" alt="AI Health Assistant" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                <div style="height: 180px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-color); position: relative;">
+                    <img src="AIHealthAssisant.jpg" alt="AI Health Assistant" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="badge badge-primary" style="position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background: rgba(37,99,235,0.85); color: white;">24/7 AI Coach</span>
+                </div>
                 <h3>AI Health Assistant</h3>
-                <p>Ask health questions via voice or chat and get personalized responses to improve your wellness routine.</p>
-                <a href="pages/ai-assistant.html" class="btn">Try Assistant</a>
+                <p>Consult with an intelligent assistant via voice or text for personalized nutrition ideas, exercise suggestions, and everyday wellness questions.</p>
+                <a href="pages/ai-assistant.html" class="btn"><i class="fas fa-robot"></i> Launch AI Assistant</a>
             </div>
 
+            <!-- 2. Daily Routine -->
             <div class="service-card">
-                <img src="r.jpg" alt="Daily Routine" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                <div style="height: 180px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-color); position: relative;">
+                    <img src="r.jpg" alt="Daily Routine" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="badge badge-secondary" style="position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background: rgba(5,150,105,0.85); color: white;">Habit Building</span>
+                </div>
                 <h3>Daily Routine Builder</h3>
-                <p>Create structured daily schedules including work, self-care, and wellness activities with smart notifications.</p>
-                <a href="pages/routine.html" class="btn">Build Routine</a>
+                <p>Structure your day with positive wellness routines, exercise windows, work breaks, and browser reminder alerts.</p>
+                <a href="pages/routine.html" class="btn"><i class="fas fa-calendar-alt"></i> Manage Routine</a>
             </div>
 
+            <!-- 3. Sleep Optimizer -->
             <div class="service-card">
-                <img src="sleep.jpg" alt="Sleep Tracker" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                <div style="height: 180px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-color); position: relative;">
+                    <img src="sleep.jpg" alt="Sleep Tracker" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="badge badge-purple" style="position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background: rgba(124,58,237,0.85); color: white;">Rest & Recovery</span>
+                </div>
                 <h3>Sleep Optimizer</h3>
-                <p>Improve sleep quality with relaxing music, bedtime stories, and personalized sleep environment tips.</p>
-                <a href="pages/sleep.html" class="btn">Optimize Sleep</a>
+                <p>Log bedtime and waketime hours, rate sleep quality, unwind with ambient soundscapes (rain, ocean, forest), and practice 4-7-8 breathing.</p>
+                <a href="pages/sleep.html" class="btn"><i class="fas fa-bed"></i> Track Sleep</a>
             </div>
 
+            <!-- 4. Meal Planner -->
             <div class="service-card">
-                <img src="meal.jpg" alt="Meal Planner" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                <div style="height: 180px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-color); position: relative;">
+                    <img src="meal.jpg" alt="Meal Planner" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="badge badge-accent" style="position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background: rgba(217,119,6,0.85); color: white;">Nutrition & Diet</span>
+                </div>
                 <h3>Nutritious Meal Planner</h3>
-                <p>Get personalized meal plans that align with your health goals, whether managing weight or enhancing performance.</p>
-                <a href="pages/meal.html" class="btn">Plan Meals</a>
+                <p>Track your daily meals, count calories toward your 2000 kcal target, and explore quick balanced recipes with one-click logging.</p>
+                <a href="pages/meal.html" class="btn"><i class="fas fa-utensils"></i> Plan Meals</a>
             </div>
 
+            <!-- 5. Stress Relief -->
             <div class="service-card">
-                <img src="stress.jpg" alt="Stress Relief" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                <div style="height: 180px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-color); position: relative;">
+                    <img src="stress.jpg" alt="Stress Relief" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="badge badge-danger" style="position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background: rgba(220,38,38,0.85); color: white;">Mental Wellbeing</span>
+                </div>
                 <h3>Stress & Anxiety Relief</h3>
-                <p>Discover breathing exercises, mindfulness techniques, and relaxation methods to reduce daily stress.</p>
-                <a href="pages/stress.html" class="btn">Find Relief</a>
+                <p>Ground your mind with interactive box breathing, 5-4-3-2-1 sensory awareness, guided meditation intervals, and daily stress logging.</p>
+                <a href="pages/stress.html" class="btn"><i class="fas fa-heart"></i> Find Relief</a>
             </div>
 
+            <!-- 6. Water Tracker -->
             <div class="service-card">
-                <img src="water.jpg" alt="Water Tracker" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                <div style="height: 180px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-color); position: relative;">
+                    <img src="water.jpg" alt="Water Tracker" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="badge" style="position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background: rgba(2,132,199,0.85); color: white;">Hydration</span>
+                </div>
                 <h3>Hydration Tracker</h3>
-                <p>Monitor daily water intake with visual progress tracking and smart hydration reminders.</p>
-                <a href="pages/water.html" class="btn">Track Water</a>
+                <p>Stay hydrated with interactive visual glasses, quick 250ml logging, custom intake values, streak stats, and daily goal progress.</p>
+                <a href="pages/water.html" class="btn"><i class="fas fa-tint"></i> Track Water</a>
             </div>
 
+            <!-- 7. Emergency Alert -->
             <div class="service-card">
-                <img src="emergencybutton.jpg" alt="Emergency Alert" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
-                <h3>Emergency Alert System</h3>
-                <p>Quick access panic button for mental health emergencies that alerts trusted contacts or local helplines.</p>
-                <a href="pages/emergency.html" class="btn">Setup Alert</a>
+                <div style="height: 180px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-color); position: relative;">
+                    <img src="emergencybutton.jpg" alt="Emergency Alert" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="badge badge-danger" style="position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background: rgba(220,38,38,0.85); color: white;">Crisis Network</span>
+                </div>
+                <h3>Emergency Alert Hub</h3>
+                <p>Instant SOS trigger, one-touch access to 988 Suicide & Crisis Lifeline, 741741 Crisis text line, and personalized emergency contact notifications.</p>
+                <a href="pages/emergency.html" class="btn btn-danger"><i class="fas fa-shield-alt"></i> Crisis Hub</a>
             </div>
         </div>
     </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
-            <p>Empowering healthier lives through technology</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 

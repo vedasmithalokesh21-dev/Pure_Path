@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings & Profile - Pure Path</title>
+    <meta name="description" content="Manage your personal wellness profile details, contact information, and account security settings.">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <img src="../logo.jpeg" alt="Pure Path Logo">
+                <h1>Pure Path</h1>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <!-- Dynamically rendered by main.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Banner -->
+        <section class="hero" style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%);">
+            <div class="hero-badge" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: #ffffff;">
+                <i class="fas fa-user-circle"></i> Member Account
+            </div>
+            <h1>Profile & Account Settings</h1>
+            <p>Manage your personal profile details, wellness focus goals, and account security credentials.</p>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 2rem 0;">
+            <!-- Profile Info Card -->
+            <div class="card" style="padding: 2rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <div>
+                        <h2>Personal Details</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Manage your public & wellness info</p>
+                    </div>
+                </div>
+                
+                <form id="profileForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="profFName">First Name</label>
+                            <input type="text" id="profFName" required autocomplete="given-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="profLName">Last Name</label>
+                            <input type="text" id="profLName" required autocomplete="family-name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profEmail"><i class="fas fa-envelope" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Email Address</label>
+                        <input type="email" id="profEmail" required autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profPhone"><i class="fas fa-phone" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Phone Number</label>
+                        <input type="tel" id="profPhone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profGender"><i class="fas fa-venus-mars" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Gender Identity</label>
+                        <select id="profGender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Prefer Not to Say">Prefer Not to Say</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profBio"><i class="fas fa-bullseye" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Bio & Wellness Focus</label>
+                        <textarea id="profBio" rows="3" placeholder="Describe your primary wellness goal (e.g. improve sleep, hydration consistency, reduce stress)..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-lg" style="width: 100%;">
+                        <i class="fas fa-save"></i> Save Profile Changes
+                    </button>
+                </form>
+            </div>
+
+            <!-- Password & Security Card -->
+            <div class="card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--danger-light); color: var(--danger); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div>
+                            <h2>Security & Password</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Update your account password</p>
+                        </div>
+                    </div>
+                    
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="currPassword"><i class="fas fa-key" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Current Password</label>
+                            <input type="password" id="currPassword" required autocomplete="current-password">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword"><i class="fas fa-lock" style="color: var(--text-muted); margin-right: 0.25rem;"></i> New Password (Min 8 chars)</label>
+                            <input type="password" id="newPassword" required minlength="8" autocomplete="new-password">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword"><i class="fas fa-check-double" style="color: var(--text-muted); margin-right: 0.25rem;"></i> Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" required minlength="8" autocomplete="new-password">
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-lg" style="width: 100%;">
+                            <i class="fas fa-shield-alt"></i> Update Password
+                        </button>
+                    </form>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.25rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <h4 style="font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem; color: var(--text-main);">
+                        <i class="fas fa-info-circle" style="color: var(--primary);"></i> Account Metadata
+                    </h4>
+                    <p style="margin-top: 0.4rem; font-size: 0.9rem; color: var(--text-secondary);">
+                        Member Active Since: <strong id="accountCreated" style="color: var(--text-main);">-</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../dashboard.html">Dashboard</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/profile.js"></script>
+</body>
+</html>

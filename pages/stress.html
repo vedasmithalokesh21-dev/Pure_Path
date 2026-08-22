@@ -3,126 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stress Relief - Pure Path</title>
+    <title>Stress Relief & Mindfulness - Pure Path</title>
+    <meta name="description" content="Manage stress with guided box breathing, 4-7-8 techniques, mindfulness activities, and daily stress logging.">
     <link rel="stylesheet" href="../assets/css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header class="header">
         <div class="nav-container">
-            <div class="logo">
+            <a href="../index.html" class="logo">
                 <img src="../logo.jpeg" alt="Pure Path Logo">
                 <h1>Pure Path</h1>
-            </div>
+            </a>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="../services.html"><i class="fas fa-heart"></i> Services</a></li>
-                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <!-- Dynamically rendered -->
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <section class="hero">
-            <h1><i class="fas fa-heart"></i> Stress Relief Center</h1>
-            <p>Find peace and manage stress with guided techniques</p>
+        <!-- Hero Banner -->
+        <section class="hero" style="background: linear-gradient(135deg, #881337 0%, #be123c 100%);">
+            <div class="hero-badge" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: #ffffff;">
+                <i class="fas fa-heart"></i> Mental Equilibrium
+            </div>
+            <h1>Stress Relief & Mindfulness Center</h1>
+            <p>Find calm, regulate your nervous system, and monitor daily stress levels with evidence-based techniques.</p>
         </section>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
-            <!-- Stress Assessment -->
-            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
-                <h2><i class="fas fa-thermometer-half"></i> Stress Level Check</h2>
-                <div style="margin: 2rem 0;">
-                    <label>How stressed do you feel right now? (1-10)</label>
-                    <input type="range" id="stressLevel" min="1" max="10" value="5" oninput="updateStressLevel(this.value)">
-                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
-                        <span>😌 Calm</span>
-                        <span id="stressValue">5</span>
-                        <span>😰 Very Stressed</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 2rem 0;">
+            <!-- Stress Assessment Card -->
+            <div class="card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--danger-light); color: var(--danger); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div>
+                            <h2>Stress Level Check-In</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Self-assessment scale</p>
+                        </div>
                     </div>
+
+                    <div style="margin: 2rem 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                            <label style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0;">Current Tension Level (1-10)</label>
+                            <span id="stressValue" class="badge badge-danger" style="font-size: 1rem; font-weight: 800;">5</span>
+                        </div>
+                        <input type="range" id="stressLevel" min="1" max="10" value="5" oninput="updateStressLevel(this.value)" style="accent-color: var(--danger);">
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+                            <span>😌 1: Serene & Calm</span>
+                            <span>😐 5: Moderate</span>
+                            <span>😰 10: High Stress</span>
+                        </div>
+                    </div>
+
+                    <button onclick="logStress()" class="btn btn-lg" style="background: var(--danger); width: 100%;">
+                        <i class="fas fa-heartbeat"></i> Log Stress Level
+                    </button>
                 </div>
-                <button onclick="logStress()" class="btn">Log Stress Level</button>
-                
-                <div id="stressHistory" style="margin-top: 2rem; padding: 1rem; background: rgba(229, 62, 62, 0.1); border-radius: 8px;">
-                    <h4>Stress Tracking</h4>
-                    <p>Average this week: <span id="avgStress">-</span></p>
-                    <p>Entries logged: <span id="stressCount">0</span></p>
+
+                <div id="stressHistory" style="margin-top: 2rem; padding: 1.25rem; background: var(--danger-light); border: 1px solid var(--danger-border); border-radius: var(--radius-md);">
+                    <h4 style="color: var(--danger); font-size: 0.95rem; margin-bottom: 0.35rem;">
+                        <i class="fas fa-history"></i> Stress Tracking History
+                    </h4>
+                    <p style="font-size: 0.9rem; color: var(--text-main);">Weekly Average: <strong id="avgStress">-</strong></p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Total Entries Logged: <strong id="stressCount">0</strong></p>
                 </div>
             </div>
 
-            <!-- Quick Relief Tools -->
-            <div style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 2rem;">
-                <h2><i class="fas fa-leaf"></i> Quick Relief</h2>
-                
-                <div style="margin: 1.5rem 0;">
-                    <h3>Breathing Exercises</h3>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <button onclick="startBoxBreathing()" class="btn btn-secondary">Box Breathing</button>
-                        <button onclick="start478Breathing()" class="btn btn-secondary">4-7-8 Technique</button>
+            <!-- Quick Relief Tools Card -->
+            <div class="card" style="padding: 2rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-light); color: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h2>Quick Calming Tools</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Instant parasympathetic reset</p>
                     </div>
                 </div>
                 
-                <div style="margin: 1.5rem 0;">
-                    <h3>Guided Meditation</h3>
-                    <button onclick="startMeditation(5)" class="btn">5 Min Meditation</button>
-                    <button onclick="startMeditation(10)" class="btn">10 Min Meditation</button>
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-secondary);">Breathing Guides</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                        <button onclick="startBoxBreathing()" class="btn btn-secondary"><i class="fas fa-square" style="color: var(--primary);"></i> Box Breathing</button>
+                        <button onclick="start478Breathing()" class="btn btn-secondary"><i class="fas fa-circle-notch" style="color: var(--secondary);"></i> 4-7-8 Technique</button>
+                    </div>
                 </div>
                 
-                <div id="exerciseArea" style="margin-top: 2rem; text-align: center; min-height: 100px; display: flex; align-items: center; justify-content: center; background: rgba(159, 122, 234, 0.1); border-radius: 10px;">
-                    <p style="color: #718096;">Select an exercise to begin</p>
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-secondary);">Guided Silent Meditation</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                        <button onclick="startMeditation(5)" class="btn btn-secondary"><i class="fas fa-hourglass-start"></i> 5 Min Reset</button>
+                        <button onclick="startMeditation(10)" class="btn btn-secondary"><i class="fas fa-hourglass-half"></i> 10 Min Reset</button>
+                    </div>
+                </div>
+                
+                <!-- Dynamic Interactive Exercise Area -->
+                <div id="exerciseArea" style="margin-top: 1.5rem; padding: 1.5rem; text-align: center; min-height: 120px; display: flex; align-items: center; justify-content: center; background: var(--bg-main); border: 1px dashed var(--border-color); border-radius: var(--radius-md);">
+                    <p style="color: var(--text-muted); font-style: italic; margin: 0;">Select an exercise above to begin guided pacing</p>
                 </div>
             </div>
         </div>
 
-        <!-- Mindfulness Activities -->
-        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
-            <h3><i class="fas fa-brain"></i> Mindfulness Activities</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-                <div onclick="startGratitude()" style="cursor: pointer; padding: 1.5rem; background: rgba(72, 187, 120, 0.1); border-radius: 10px; text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <i class="fas fa-heart fa-2x" style="color: #48bb78; margin-bottom: 1rem;"></i>
-                    <h4>Gratitude Journal</h4>
-                    <p>Write down three things you're grateful for</p>
+        <!-- Mindfulness Activities Card -->
+        <div class="card" style="padding: 2.5rem; margin: 2rem 0;">
+            <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                <i class="fas fa-brain" style="color: var(--purple);"></i> Sensory & Cognitive Mindfulness Exercises
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+                <div onclick="startGratitude()" style="cursor: pointer; padding: 1.5rem; background: var(--secondary-light); border: 1px solid var(--secondary-border); border-radius: var(--radius-md); text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fas fa-heart fa-2x" style="color: var(--secondary); margin-bottom: 0.75rem;"></i>
+                    <h4 style="font-size: 1.05rem;">Gratitude Focus</h4>
+                    <p style="font-size: 0.85rem; margin-top: 0.25rem; color: var(--text-secondary);">Reflect on three positive moments</p>
                 </div>
                 
-                <div onclick="startBodyScan()" style="cursor: pointer; padding: 1.5rem; background: rgba(102, 126, 234, 0.1); border-radius: 10px; text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <i class="fas fa-user fa-2x" style="color: #667eea; margin-bottom: 1rem;"></i>
-                    <h4>Body Scan</h4>
-                    <p>Progressive muscle relaxation exercise</p>
+                <div onclick="startBodyScan()" style="cursor: pointer; padding: 1.5rem; background: var(--primary-light); border: 1px solid var(--primary-border); border-radius: var(--radius-md); text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fas fa-user fa-2x" style="color: var(--primary); margin-bottom: 0.75rem;"></i>
+                    <h4 style="font-size: 1.05rem;">Body Scan</h4>
+                    <p style="font-size: 0.85rem; margin-top: 0.25rem; color: var(--text-secondary);">Progressive tension release</p>
                 </div>
                 
-                <div onclick="startVisualization()" style="cursor: pointer; padding: 1.5rem; background: rgba(159, 122, 234, 0.1); border-radius: 10px; text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <i class="fas fa-eye fa-2x" style="color: #9f7aea; margin-bottom: 1rem;"></i>
-                    <h4>Visualization</h4>
-                    <p>Guided imagery for relaxation</p>
+                <div onclick="startVisualization()" style="cursor: pointer; padding: 1.5rem; background: var(--purple-light); border: 1px solid var(--purple-border); border-radius: var(--radius-md); text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fas fa-eye fa-2x" style="color: var(--purple); margin-bottom: 0.75rem;"></i>
+                    <h4 style="font-size: 1.05rem;">Visualization</h4>
+                    <p style="font-size: 0.85rem; margin-top: 0.25rem; color: var(--text-secondary);">Guided calm landscape imagery</p>
                 </div>
                 
-                <div onclick="startAffirmations()" style="cursor: pointer; padding: 1.5rem; background: rgba(237, 137, 54, 0.1); border-radius: 10px; text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <i class="fas fa-comment-dots fa-2x" style="color: #ed8936; margin-bottom: 1rem;"></i>
-                    <h4>Positive Affirmations</h4>
-                    <p>Boost confidence with self-affirmations</p>
+                <div onclick="startAffirmations()" style="cursor: pointer; padding: 1.5rem; background: var(--accent-light); border: 1px solid var(--accent-border); border-radius: var(--radius-md); text-align: center; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fas fa-comment-dots fa-2x" style="color: var(--accent); margin-bottom: 0.75rem;"></i>
+                    <h4 style="font-size: 1.05rem;">Affirmations</h4>
+                    <p style="font-size: 0.85rem; margin-top: 0.25rem; color: var(--text-secondary);">Supportive calming statements</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Stress Management Tips -->
-        <div style="background: rgba(255,255,255,0.9); border-radius: 15px; padding: 2rem; margin: 2rem 0;">
-            <h3><i class="fas fa-lightbulb"></i> Stress Management Tips</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-                <div><h4>🏃‍♀️ Regular Exercise</h4><p>Physical activity releases endorphins and reduces stress hormones</p></div>
-                <div><h4>😴 Quality Sleep</h4><p>Aim for 7-9 hours of sleep to help your body recover from stress</p></div>
-                <div><h4>🥗 Healthy Diet</h4><p>Eat balanced meals and limit caffeine and sugar intake</p></div>
-                <div><h4>👥 Social Support</h4><p>Connect with friends and family for emotional support</p></div>
-                <div><h4>⏰ Time Management</h4><p>Prioritize tasks and break large projects into smaller steps</p></div>
-                <div><h4>🎨 Hobbies</h4><p>Engage in activities you enjoy to relax and unwind</p></div>
             </div>
         </div>
     </main>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Pure Path - Your Health Tracker. All rights reserved.</p>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../dashboard.html">Dashboard</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 

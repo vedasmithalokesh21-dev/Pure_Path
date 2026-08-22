@@ -1,60 +1,98 @@
 let chatHistory = [];
 let isListening = false;
 
-const healthResponses = {
-    water: "For optimal health, aim to drink 8-10 glasses (64-80 oz) of water daily. Increase intake during exercise or hot weather. Signs of proper hydration include pale yellow urine and feeling energetic.",
-    
-    exercise: "Start with 150 minutes of moderate exercise weekly. Begin with 10-15 minute walks, gradually increasing duration. Include strength training 2x/week. Listen to your body and rest when needed.",
-    
-    sleep: "Aim for 7-9 hours nightly. Create a bedtime routine: no screens 1 hour before bed, keep room cool (60-67°F), and maintain consistent sleep/wake times. Avoid caffeine 6 hours before bedtime.",
-    
-    stress: "Try deep breathing exercises, regular physical activity, and mindfulness meditation. Foods like dark chocolate, nuts, and green tea can help reduce stress hormones. Maintain social connections.",
-    
-    nutrition: "Focus on whole foods: fruits, vegetables, lean proteins, and whole grains. Eat colorful meals for varied nutrients. Limit processed foods, added sugars, and excessive sodium.",
-    
-    weight: "Healthy weight loss is 1-2 pounds per week through balanced diet and exercise. Create a moderate calorie deficit, stay hydrated, and focus on sustainable lifestyle changes rather than quick fixes."
-};
+async function loadChatHistory() {
+    try {
+        const res = await fetch('/api/ai');
+        const data = await res.json();
+        if (data.success && data.history && data.history.length > 0) {
+            chatHistory = data.history;
+            renderChatHistory();
+        } else {
+            if (typeof showNotification === 'function') {
+                showNotification('AI Health Assistant ready! Ask me anything about health and wellness.', 'success');
+            }
+        }
+    } catch (e) {
+        console.warn('Backend connection unavailable for AI chat:', e);
+    }
+}
 
-function sendMessage() {
-    const input = document.getElementById('userInput');
-    const message = input.value.trim();
+function renderChatHistory() {
+    const container = document.getElementById('chatContainer');
+    if (!container) return;
+    container.innerHTML = '';
     
+    // Medical Disclaimer Box
+    const disclaimer = document.createElement('div');
+    disclaimer.style.cssText = 'background: #fff5f5; border-left: 4px solid #e53e3e; color: #9b2c2c; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.85rem;';
+    disclaimer.innerHTML = '<strong><i class="fas fa-exclamation-triangle"></i> Disclaimer:</strong> This assistant provides general wellness tips and lifestyle advice. It is not a licensed doctor and does not provide medical diagnoses. For emergencies, contact local emergency services immediately.';
+    container.appendChild(disclaimer);
+
+    chatHistory.forEach(item => {
+        const messageDiv = document.createElement('div');
+        if (item.sender === 'user') {
+            messageDiv.className = 'user-message';
+            messageDiv.innerHTML = `<strong>You:</strong> ${escapeHtml(item.message)}`;
+        } else {
+            messageDiv.className = 'ai-message';
+            messageDiv.innerHTML = `<strong>AI Assistant:</strong> ${escapeHtml(item.message)}`;
+        }
+        container.appendChild(messageDiv);
+    });
+    container.scrollTop = container.scrollHeight;
+}
+
+async function sendMessage() {
+    const input = document.getElementById('userInput');
+    if (!input) return;
+    const message = input.value.trim();
     if (!message) return;
     
     addMessage(message, 'user');
     input.value = '';
-    
-    // Show typing indicator
     addTypingIndicator();
     
-    // Simulate AI response delay
-    setTimeout(() => {
+    try {
+        const res = await fetch('/api/ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message })
+        });
+        const data = await res.json();
         removeTypingIndicator();
-        const response = generateResponse(message);
-        addMessage(response, 'ai');
-    }, 1500);
+        if (data.success) {
+            addMessage(data.aiResponse, 'ai');
+        } else {
+            addMessage("I'm having trouble connecting to my server right now.", 'ai');
+        }
+    } catch (err) {
+        removeTypingIndicator();
+        addMessage("Offline Guidance: Stay hydrated, maintain 7-9 hours of sleep, and eat balanced whole foods!", 'ai');
+    }
 }
 
 function addMessage(message, sender) {
     const container = document.getElementById('chatContainer');
+    if (!container) return;
     const messageDiv = document.createElement('div');
     
     if (sender === 'user') {
         messageDiv.className = 'user-message';
-        messageDiv.innerHTML = `<strong>You:</strong> ${message}`;
+        messageDiv.innerHTML = `<strong>You:</strong> ${escapeHtml(message)}`;
     } else {
         messageDiv.className = 'ai-message';
-        messageDiv.innerHTML = `<strong>AI Assistant:</strong> ${message}`;
+        messageDiv.innerHTML = `<strong>AI Assistant:</strong> ${escapeHtml(message)}`;
     }
     
     container.appendChild(messageDiv);
     container.scrollTop = container.scrollHeight;
-    
     chatHistory.push({ message, sender, timestamp: Date.now() });
 }
 
 function addTypingIndicator() {
     const container = document.getElementById('chatContainer');
+    if (!container) return;
     const typingDiv = document.createElement('div');
     typingDiv.className = 'ai-message typing';
     typingDiv.id = 'typing-indicator';
@@ -65,56 +103,15 @@ function addTypingIndicator() {
 
 function removeTypingIndicator() {
     const indicator = document.getElementById('typing-indicator');
-    if (indicator) {
-        indicator.remove();
-    }
-}
-
-function generateResponse(message) {
-    const lowerMessage = message.toLowerCase();
-    
-    // Check for keywords and provide relevant responses
-    if (lowerMessage.includes('water') || lowerMessage.includes('hydrat')) {
-        return healthResponses.water;
-    }
-    
-    if (lowerMessage.includes('exercise') || lowerMessage.includes('workout') || lowerMessage.includes('fitness')) {
-        return healthResponses.exercise;
-    }
-    
-    if (lowerMessage.includes('sleep') || lowerMessage.includes('rest') || lowerMessage.includes('tired')) {
-        return healthResponses.sleep;
-    }
-    
-    if (lowerMessage.includes('stress') || lowerMessage.includes('anxiety') || lowerMessage.includes('relax')) {
-        return healthResponses.stress;
-    }
-    
-    if (lowerMessage.includes('food') || lowerMessage.includes('eat') || lowerMessage.includes('nutrition') || lowerMessage.includes('diet')) {
-        return healthResponses.nutrition;
-    }
-    
-    if (lowerMessage.includes('weight') || lowerMessage.includes('lose') || lowerMessage.includes('fat')) {
-        return healthResponses.weight;
-    }
-    
-    // Greeting responses
-    if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
-        return "Hello! I'm here to help with your health and wellness questions. You can ask me about nutrition, exercise, sleep, stress management, or any other health-related topics.";
-    }
-    
-    // Thank you responses
-    if (lowerMessage.includes('thank') || lowerMessage.includes('thanks')) {
-        return "You're welcome! I'm glad I could help. Remember, small consistent changes lead to big health improvements. Is there anything else you'd like to know?";
-    }
-    
-    // Default response with suggestions
-    return "I'd be happy to help with that! I can provide guidance on nutrition, exercise, sleep, stress management, and general wellness. Could you be more specific about what aspect of health you're interested in?";
+    if (indicator) indicator.remove();
 }
 
 function askQuestion(question) {
-    document.getElementById('userInput').value = question;
-    sendMessage();
+    const input = document.getElementById('userInput');
+    if (input) {
+        input.value = question;
+        sendMessage();
+    }
 }
 
 function handleKeyPress(event) {
@@ -125,7 +122,9 @@ function handleKeyPress(event) {
 
 function startVoiceInput() {
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-        showNotification('Voice recognition not supported in this browser', 'error');
+        if (typeof showNotification === 'function') {
+            showNotification('Voice recognition not supported in this browser', 'error');
+        }
         return;
     }
     
@@ -144,36 +143,37 @@ function startVoiceInput() {
     }
     
     isListening = true;
-    voiceBtn.innerHTML = '<i class="fas fa-stop"></i> Stop';
-    voiceBtn.style.background = '#e53e3e';
+    if (voiceBtn) {
+        voiceBtn.innerHTML = '<i class="fas fa-stop"></i> Stop';
+        voiceBtn.style.background = '#e53e3e';
+    }
     
     recognition.onstart = function() {
-        showNotification('Listening... Speak your question', 'success');
+        if (typeof showNotification === 'function') showNotification('Listening... Speak your question', 'success');
     };
     
     recognition.onresult = function(event) {
         const transcript = event.results[0][0].transcript;
-        document.getElementById('userInput').value = transcript;
-        showNotification('Voice input captured!', 'success');
+        const input = document.getElementById('userInput');
+        if (input) input.value = transcript;
+        if (typeof showNotification === 'function') showNotification('Voice input captured!', 'success');
     };
     
     recognition.onerror = function(event) {
-        showNotification('Voice recognition error: ' + event.error, 'error');
+        if (typeof showNotification === 'function') showNotification('Voice recognition error: ' + event.error, 'error');
     };
     
     recognition.onend = function() {
         isListening = false;
-        voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Voice';
-        voiceBtn.style.background = '';
+        if (voiceBtn) {
+            voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Voice';
+            voiceBtn.style.background = '';
+        }
     };
     
     recognition.start();
 }
 
-// Initialize chat
 document.addEventListener('DOMContentLoaded', function() {
-    // Add welcome message if no chat history
-    if (chatHistory.length === 0) {
-        showNotification('AI Health Assistant ready! Ask me anything about health and wellness.', 'success');
-    }
+    loadChatHistory();
 });

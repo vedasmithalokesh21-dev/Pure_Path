@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Register - Pure Path</title>
+    <meta name="description" content="Access your Pure Path account to track your daily hydration, sleep, routine schedule, meals, and AI health coaching.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.jpeg" alt="Pure Path Logo">
+                <h1>Pure Path</h1>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <!-- Dynamically rendered -->
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="services.html"><i class="fas fa-heart"></i> Services</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin: 2.5rem 0; align-items: stretch;">
+            <!-- Left Branding Side -->
+            <div style="padding: 3rem 2.5rem; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: var(--radius-lg); color: white; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;">
+                <div style="position: relative; z-index: 1;">
+                    <span class="hero-badge" style="background: rgba(37,99,235,0.3); border-color: rgba(191,219,254,0.3); color: #bfdbfe; margin-bottom: 1.5rem;">
+                        <i class="fas fa-shield-alt"></i> Secure Wellness Portal
+                    </span>
+                    <h2 style="color: white; font-size: 2.25rem; margin-bottom: 1rem; line-height: 1.25;">Your Path to Balanced Living Starts Here</h2>
+                    <p style="color: #94a3b8; font-size: 1.05rem; line-height: 1.65; margin-bottom: 2.5rem;">Log hydration, monitor restorative sleep, build daily habits, plan nutritious meals, and receive 24/7 AI health guidance in one private dashboard.</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(5,150,105,0.2); color: #34d399; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <span style="font-size: 0.95rem; color: #cbd5e1;">Encrypted & Isolated Personal Health Data</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(37,99,235,0.2); color: #60a5fa; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <span style="font-size: 0.95rem; color: #cbd5e1;">Live Interactive Metrics & Daily Progress</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(124,58,237,0.2); color: #a78bfa; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <span style="font-size: 0.95rem; color: #cbd5e1;">AI Health Assistant & Crisis Support Network</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; color: #64748b; position: relative; z-index: 1;">
+                    <i class="fas fa-check-circle" style="color: var(--secondary); margin-right: 0.35rem;"></i> Free membership • Instant activation • No credit card needed
+                </div>
+            </div>
+
+            <!-- Right Form Side -->
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+                <!-- Tab Switching Pill Bar -->
+                <div style="display: flex; background: var(--border-color); padding: 4px; border-radius: var(--radius-full); margin-bottom: 1.5rem; max-width: 360px; align-self: center; width: 100%;">
+                    <button id="tabSignIn" onclick="showSignInTab()" style="flex: 1; padding: 0.5rem; border-radius: var(--radius-full); border: none; background: var(--surface); color: var(--text-main); font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all var(--transition-fast); box-shadow: var(--shadow-xs);">Sign In</button>
+                    <button id="tabSignUp" onclick="showSignUpTab()" style="flex: 1; padding: 0.5rem; border-radius: var(--radius-full); border: none; background: transparent; color: var(--text-secondary); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all var(--transition-fast);">Create Account</button>
+                </div>
+
+                <!-- Sign In Form Box -->
+                <div class="form-container" id="signInBox" style="max-width: 100%; margin: 0;">
+                    <h2 style="text-align: center; color: var(--text-main); margin-bottom: 0.35rem;">Welcome Back</h2>
+                    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem;">Enter your credentials to access your dashboard</p>
+                    
+                    <form id="signInForm">
+                        <div class="form-group">
+                            <label for="loginEmail"><i class="fas fa-envelope" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <label for="loginPassword" style="margin-bottom: 0;"><i class="fas fa-lock" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Password</label>
+                                <a href="forgot-password.html" style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">Forgot Password?</a>
+                            </div>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn btn-lg" style="width: 100%; margin-top: 0.5rem;">
+                            <i class="fas fa-sign-in-alt"></i> Sign In to Dashboard
+                        </button>
+                    </form>
+
+                    <div style="text-align: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+                        <p style="font-size: 0.95rem;">Don't have an account yet? <a href="#" onclick="toggleForms(event)" style="color: var(--primary); font-weight: 700;">Sign Up Free</a></p>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form Box -->
+                <div class="form-container" id="signUpBox" style="display: none; max-width: 100%; margin: 0;">
+                    <h2 style="text-align: center; color: var(--text-main); margin-bottom: 0.35rem;">Create Account</h2>
+                    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem;">Join Pure Path for personalized wellness tracking</p>
+                    
+                    <form id="signUpForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="regFName">First Name</label>
+                                <input type="text" id="regFName" placeholder="Jane" required autocomplete="given-name">
+                            </div>
+                            <div class="form-group">
+                                <label for="regLName">Last Name</label>
+                                <input type="text" id="regLName" placeholder="Doe" required autocomplete="family-name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail"><i class="fas fa-envelope" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Email Address</label>
+                            <input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword"><i class="fas fa-lock" style="color: var(--text-muted); margin-right: 0.35rem;"></i> Password (Min 8 characters)</label>
+                            <input type="password" id="regPassword" placeholder="••••••••" minlength="8" required autocomplete="new-password">
+                        </div>
+                        <button type="submit" class="btn btn-lg" style="width: 100%; margin-top: 0.5rem;">
+                            <i class="fas fa-user-plus"></i> Create Free Account
+                        </button>
+                    </form>
+
+                    <div style="text-align: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+                        <p style="font-size: 0.95rem;">Already have an account? <a href="#" onclick="toggleForms(event)" style="color: var(--primary); font-weight: 700;">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Sign In</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+    function showSignInTab() {
+        document.getElementById('signInBox').style.display = 'block';
+        document.getElementById('signUpBox').style.display = 'none';
+        
+        const tabIn = document.getElementById('tabSignIn');
+        const tabUp = document.getElementById('tabSignUp');
+        tabIn.style.background = 'var(--surface)';
+        tabIn.style.color = 'var(--text-main)';
+        tabIn.style.fontWeight = '700';
+        tabIn.style.boxShadow = 'var(--shadow-xs)';
+        
+        tabUp.style.background = 'transparent';
+        tabUp.style.color = 'var(--text-secondary)';
+        tabUp.style.fontWeight = '600';
+        tabUp.style.boxShadow = 'none';
+    }
+
+    function showSignUpTab() {
+        document.getElementById('signInBox').style.display = 'none';
+        document.getElementById('signUpBox').style.display = 'block';
+        
+        const tabIn = document.getElementById('tabSignIn');
+        const tabUp = document.getElementById('tabSignUp');
+        tabUp.style.background = 'var(--surface)';
+        tabUp.style.color = 'var(--text-main)';
+        tabUp.style.fontWeight = '700';
+        tabUp.style.boxShadow = 'var(--shadow-xs)';
+        
+        tabIn.style.background = 'transparent';
+        tabIn.style.color = 'var(--text-secondary)';
+        tabIn.style.fontWeight = '600';
+        tabIn.style.boxShadow = 'none';
+    }
+
+    function toggleForms(e) {
+        if (e) e.preventDefault();
+        const signIn = document.getElementById('signInBox');
+        if (signIn.style.display === 'none') {
+            showSignInTab();
+        } else {
+            showSignUpTab();
+        }
+    }
+
+    document.getElementById('signInForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                window.location.replace('/dashboard.html');
+            } else {
+                showNotification(data.error || 'Invalid credentials. Please check your details.', 'error');
+            }
+        } catch (err) {
+            showNotification('Server connection error. Please try again.', 'error');
+        }
+    });
+
+    document.getElementById('signUpForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const fName = document.getElementById('regFName').value.trim();
+        const lName = document.getElementById('regLName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fName, lName, email, password, confirmPassword: password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                window.location.replace('/dashboard.html');
+            } else {
+                showNotification(data.error || 'Registration failed. Please try again.', 'error');
+            }
+        } catch (err) {
+            showNotification('Server connection error. Please try again.', 'error');
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Dashboard - Pure Path</title>
+    <meta name="description" content="Pure Path live health overview dashboard with metrics for hydration, sleep, routine, nutrition, stress, and crisis readiness.">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.jpeg" alt="Pure Path Logo">
+                <h1>Pure Path</h1>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <!-- Dynamically rendered by main.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Personalized SaaS Hero Banner -->
+        <section class="hero" style="text-align: left; padding: 2.75rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <div style="max-width: 680px; position: relative; z-index: 1;">
+                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap;">
+                    <span class="badge" style="background: rgba(37,99,235,0.3); color: #bfdbfe; border: 1px solid rgba(191,219,254,0.3);">
+                        <i class="fas fa-satellite-dish"></i> Live Health Overview
+                    </span>
+                    <span class="badge" style="background: rgba(5,150,105,0.3); color: #a7f3d0; border: 1px solid rgba(167,243,208,0.3);">
+                        <i class="fas fa-check-circle"></i> Synced with Database
+                    </span>
+                </div>
+                <h1 id="welcomeUser" style="margin-bottom: 0.5rem; font-size: 2.25rem;">Welcome back!</h1>
+                <p style="margin-bottom: 0; font-size: 1.05rem; color: #94a3b8;">Track your daily health metrics, monitor routine progress, and manage your wellness journey seamlessly.</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem; position: relative; z-index: 1; flex-wrap: wrap;">
+                <a href="pages/water.html" class="btn"><i class="fas fa-plus"></i> Quick Log</a>
+                <a href="pages/ai-assistant.html" class="btn btn-secondary"><i class="fas fa-robot"></i> Ask AI</a>
+            </div>
+        </section>
+
+        <!-- Live Summary Metrics Grid -->
+        <section style="margin: 2.5rem 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                <h2 style="display: flex; align-items: center; gap: 0.6rem; font-size: 1.4rem;">
+                    <i class="fas fa-chart-line" style="color: var(--primary);"></i> Today's Summary Metrics
+                </h2>
+                <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
+                    <i class="fas fa-clock" style="margin-right: 0.25rem;"></i> Updated in real-time
+                </span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+                <!-- 1. Water Card -->
+                <div class="stat-card" style="border-top: 4px solid var(--cyan);">
+                    <div>
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Hydration</span>
+                            <div class="stat-card-icon" style="background: var(--cyan-light); color: var(--cyan); border: 1px solid var(--cyan-border);">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                        </div>
+                        <p id="dashWaterVal" class="stat-card-value">0 / 2000 ml</p>
+                    </div>
+                    <div>
+                        <div class="progress-container" style="margin-bottom: 0.6rem; height: 10px;">
+                            <div class="progress-bar" id="dashWaterProg" style="width: 0%; background: var(--cyan);"></div>
+                        </div>
+                        <span class="stat-card-subtext"><a href="pages/water.html" style="color: var(--cyan); font-weight: 600;">Log water intake &rarr;</a></span>
+                    </div>
+                </div>
+
+                <!-- 2. Sleep Card -->
+                <div class="stat-card" style="border-top: 4px solid var(--purple);">
+                    <div>
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Sleep Rest</span>
+                            <div class="stat-card-icon" style="background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border);">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                        </div>
+                        <p id="dashSleepVal" class="stat-card-value" style="font-size: 1.35rem;">No logs yet</p>
+                    </div>
+                    <div>
+                        <p class="stat-card-subtext" style="margin-bottom: 0.4rem;">Latest logged sleep session</p>
+                        <span class="stat-card-subtext"><a href="pages/sleep.html" style="color: var(--purple); font-weight: 600;">Optimize sleep &rarr;</a></span>
+                    </div>
+                </div>
+
+                <!-- 3. Routine Card -->
+                <div class="stat-card" style="border-top: 4px solid var(--secondary);">
+                    <div>
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Daily Routine</span>
+                            <div class="stat-card-icon" style="background: var(--secondary-light); color: var(--secondary); border: 1px solid var(--secondary-border);">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <p id="dashRoutineVal" class="stat-card-value" style="font-size: 1.35rem;">0 completed</p>
+                    </div>
+                    <div>
+                        <div class="progress-container" style="margin-bottom: 0.6rem; height: 10px;">
+                            <div class="progress-bar" id="dashRoutineProg" style="width: 0%; background: var(--secondary);"></div>
+                        </div>
+                        <span class="stat-card-subtext"><a href="pages/routine.html" style="color: var(--secondary); font-weight: 600;">View tasks schedule &rarr;</a></span>
+                    </div>
+                </div>
+
+                <!-- 4. Nutrition Card -->
+                <div class="stat-card" style="border-top: 4px solid var(--accent);">
+                    <div>
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Nutrition</span>
+                            <div class="stat-card-icon" style="background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border);">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                        </div>
+                        <p id="dashMealVal" class="stat-card-value">0 kcal</p>
+                    </div>
+                    <div>
+                        <p class="stat-card-subtext" style="margin-bottom: 0.4rem;">Target: 2000 kcal / day</p>
+                        <span class="stat-card-subtext"><a href="pages/meal.html" style="color: var(--accent); font-weight: 600;">Plan meals &rarr;</a></span>
+                    </div>
+                </div>
+
+                <!-- 5. Stress Card -->
+                <div class="stat-card" style="border-top: 4px solid var(--danger);">
+                    <div>
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Stress & Mood</span>
+                            <div class="stat-card-icon" style="background: var(--danger-light); color: var(--danger); border: 1px solid var(--danger-border);">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                        </div>
+                        <p id="dashStressVal" class="stat-card-value" style="font-size: 1.25rem;">Level 5/10 • Neutral</p>
+                    </div>
+                    <div>
+                        <p class="stat-card-subtext" style="margin-bottom: 0.4rem;">Mindfulness check-in</p>
+                        <span class="stat-card-subtext"><a href="pages/stress.html" style="color: var(--danger); font-weight: 600;">Calming tools &rarr;</a></span>
+                    </div>
+                </div>
+
+                <!-- 6. Emergency Card -->
+                <div class="stat-card" style="border-top: 4px solid var(--primary);">
+                    <div>
+                        <div class="stat-card-header">
+                            <span class="stat-card-title">Crisis Readiness</span>
+                            <div class="stat-card-icon" style="background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border);">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                        <p id="dashEmergencyVal" class="stat-card-value" style="font-size: 1.25rem;">0 contacts</p>
+                    </div>
+                    <div>
+                        <p class="stat-card-subtext" style="margin-bottom: 0.4rem;">SOS contact network</p>
+                        <span class="stat-card-subtext"><a href="pages/emergency.html" style="color: var(--primary); font-weight: 600;">Crisis hub &rarr;</a></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wellness Modules Launcher -->
+        <section style="margin-bottom: 3.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="display: flex; align-items: center; gap: 0.6rem; font-size: 1.4rem;">
+                    <i class="fas fa-th-large" style="color: var(--primary);"></i> Wellness Modules
+                </h2>
+                <a href="services.html" style="font-size: 0.9rem; font-weight: 600; color: var(--primary);">View all &rarr;</a>
+            </div>
+
+            <div class="services-grid" style="margin-top: 0;">
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--primary-light); color: var(--primary); border-color: var(--primary-border);">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Health Assistant</h3>
+                    <p>Ask health questions in natural language and receive personalized wellness tips in seconds.</p>
+                    <a href="pages/ai-assistant.html" class="btn"><i class="fas fa-comments"></i> Open Assistant</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--secondary-light); color: var(--secondary); border-color: var(--secondary-border);">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Daily Routine</h3>
+                    <p>Build and complete daily habit blocks with smart reminder notifications throughout your day.</p>
+                    <a href="pages/routine.html" class="btn"><i class="fas fa-tasks"></i> Open Routine</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--purple-light); color: var(--purple); border-color: var(--purple-border);">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Sleep Tracker</h3>
+                    <p>Log bedtime hours, monitor rest quality scores, and relax to soothing ambient audio.</p>
+                    <a href="pages/sleep.html" class="btn"><i class="fas fa-bed"></i> Open Sleep Hub</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--accent-light); color: var(--accent); border-color: var(--accent-border);">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Meal Planner</h3>
+                    <p>Log food items, count daily calorie totals, and discover balanced whole-food recipe ideas.</p>
+                    <a href="pages/meal.html" class="btn"><i class="fas fa-apple-alt"></i> Open Meal Plan</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--danger-light); color: var(--danger); border-color: var(--danger-border);">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Stress Relief</h3>
+                    <p>Interactive box breathing, 4-7-8 relaxation exercises, and 5-4-3-2-1 sensory grounding.</p>
+                    <a href="pages/stress.html" class="btn"><i class="fas fa-heart"></i> Open Stress Relief</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon" style="background: var(--cyan-light); color: var(--cyan); border-color: var(--cyan-border);">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Water Tracker</h3>
+                    <p>Log glasses of water, visualize daily hydration percentage, and maintain your streak.</p>
+                    <a href="pages/water.html" class="btn"><i class="fas fa-glass-water"></i> Open Hydration</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Pure Path</h3>
+                    <p>Empowering healthier lives through thoughtful wellness technology.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="pages/profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pure Path - Your Health Tracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
